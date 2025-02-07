@@ -1,0 +1,130 @@
+.green-border {
+    border-right: 1px solid #7AC231;
+    height: 64rem;
+    padding: 20px 10px 0px 10px;
+}
+.icon-s {
+    font-size: 20px;
+    padding: 10px 20px 10px 0px;
+}
+.icon-a{
+    text-decoration: none;
+    color: black;
+}
+.payable-image {
+    margin: 0 auto !important;
+    width: 150px;
+}
+.icon-s:hover {
+    color: #7AC231;
+    border: 1px solid #7AC231;
+    border-radius: 10px;
+    padding: 10px 20px 10px 0px;
+    background-color: #E7F7E9;
+    .icon-a{
+        color: #7AC231 !important;
+    }
+}
+.dashboard-img{
+    width: 120px;
+    margin: 0 auto;
+}
+.dashboard-list {
+    padding-top: 60px;
+}
+.logout-btn{
+    border: 1px solid red;
+    border-radius: 10px;
+    padding: 10px 20px;
+    color: red;
+    background-color: white;
+}
+.logout-btn:hover {
+    color: white;
+    background-color: red;
+}
+.search-btn{
+    border: 2px solid #F5F5F5;
+    border-radius: 20px;
+    padding: 9px;
+    width: 450px;
+    height: 40px;
+}
+.search-btn input {
+    border: none;
+    outline: none;
+    width: 400px;
+}
+.bell-circ{
+    padding: 5px 10px 6px;
+    border-radius: 20px;
+}
+.admin-text {
+    color: #999999;
+    font-weight: 300;
+    font-size: 15px;
+}
+.green-dark{
+    color: #7AC231 !important;
+}
+/* .not-top {
+    margin-top: 120px !important;
+} */
+.not-unread {
+    width: 100%;
+    background-color: #E7F7E9;
+}
+.not-read {
+    width: 100%;
+    background-color: white;
+}
+.circle {
+    font-size: 10px;
+}
+
+
+
+/* Extra small devices (phones, 600px and down) */
+@media only screen and (max-width: 600px) {
+    .dashboard-img{
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        margin: 0px 0px;
+    }
+    .not-top{
+        /* margin-top: 10px !important; */
+    }
+}
+
+/* Small devices (portrait tablets and large phones, 600px and up) */
+@media only screen and (min-width: 600px) {
+    .dashboard-img{
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        margin: 0px 0px;
+    }
+    .not-top{
+        /* margin-top: 10px !important; */
+    }
+}
+
+@media only screen and (max-width: 999px) {
+    .dashboard-img{
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        margin: 0px 0px;
+    }
+}
+
+
+
+/* Extra large devices (large laptops and desktops, 1200px and up) */
+@media only screen and (min-width: 1000px) {
+    .not-top {
+        margin-top: 120px !important;
+    }
+}
+

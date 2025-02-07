@@ -1,0 +1,102 @@
+.linn a{
+    text-decoration: none;
+    color: green;
+}
+
+.forgot a {
+    text-decoration: none;
+}
+
+input:focus{
+    border: 1px solid #7AC231 !important;
+    outline: #7AC231 !important
+}
+
+input {
+    border: 1px solid #7AC231 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.login-part{
+    display: flex;
+    justify-content: center;
+}
+
+.first-txt{
+    color: #7AC231;
+    font-size: 30px;
+}
+
+.login-btn{
+    width: 250px;
+    height: 40px;
+    background: #7AC231;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    margin-top: 14px;
+}
+
+.social-icons{
+    border: 1px solid #7AC231;
+    width: 100px;
+    height: 35px;
+    text-align: center;
+    border-radius: 5px;
+    padding: 3px;
+    background-color: white;
+}
+.social-icons:hover{
+    background-color: #dbdfea;
+    border: 1px solid #7AC231;
+    transition: 0.5s
+}
+
+.reg-box{
+    position: relative;
+}
+
+.reg-circle{
+    background-color: #7AC231;
+    border: solid 1px;
+    padding: 8px 22px 1px;
+    border-radius: 28px;
+
+}
+
+
+.reg-circle1{
+    padding: 8px 22px 1px;
+    border-radius: 28px;
+    border: solid 1px;
+    background: white;
+}
+
+
+.reg-circle2{
+    padding: 8px 22px 1px;
+    border-radius: 28px;
+    border: solid 1px;
+    background: white;
+}
+
+.con-btn{
+    background: #7AC231;
+    border-radius: 10px;
+}
+
+::placeholder{
+    font-size: small;
+}
+
+
+@media (min-width: 768px) {
+   input{
+    width: 432px !important;
+   }
+   .pass-in{
+       width: 350px !important;
+   }
+
+}
