@@ -3,10 +3,17 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GroupController;
+use Illuminate\Support\Facades\Auth;
+
 
 Route::get('/', function () {
-    return view('welcome');
+    if (Auth::check()) {
+        return redirect()->route('show.dash'); // Redirect authenticated users to the dashboard
+    }
+    return redirect()->route('show.login'); // Redirect unauthenticated users to the login page
 });
+
 
 //route for showing the register page and login page
 Route::get('/register', [AuthController::class, 'showRegister'])->name('show.register');
@@ -20,7 +27,8 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 //to display the dashboard
 Route::middleware(['auth'])->group(function () {
-    Route::get('/dashboard', [DashboardController::class, 'showdash'])->name('show.dash'); 
+    Route::get('/dashboard', [DashboardController::class, 'showdash'])->name('show.dash');
+    Route::post('/groups', [GroupController::class, 'createGroup'])->name('createGroup');
 });
 
 

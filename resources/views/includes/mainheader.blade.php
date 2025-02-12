@@ -1,45 +1,45 @@
     {{-- header section --}}
-    <div class="d-none d-lg-block fix-top">
-                    <div class="d-flex justify-content-around align-items-center pt-3">
-                        <div>
-                            <h6 class="mb-0">Hi {{ Auth::user()->name }},</h6>
-                            <h2>Welcome Back</h2>
-                        </div>
-                        <div class="mt-2 searc-btn d-flex align-items-center gap-3">
-                            <img src="./assets/images/search.svg" alt="">
-                           <input type="text" placeholder="Search everything">
-                        </div>
-                        <div class="bell-circ shadow">
-                            <a href="./notification.html" class="text-decoration-none text-black">
-                                <i class="fas fa-bell position-relative fs-3">
-                                    <span class="position-absolute top-0 start-100 translate-middle p-2 bg-success border border-light rounded-circle"></span>
-                                </i>
-                            </a>
-                        </div>
-                        <div class="d-flex pt-3">
-                            <div>
-                                <img src="" alt="" width="50px" class="px-1">
-                            </div>
-                            <div>
-                                <h6 class="mb-0">{{ Auth::user()->name }}</h6>
-                            </div>
-                            <div>
-                                <!-- Top split danger button -->
-                                <div class="btn-group">
-                                    <a href="" class="text-decoration-none text-black" type="button" class="dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false">
-                                        <i class="fas fa-angle-down px-2 pt-3"></i>
-                                    </a>
-                                    </button>
-                                    <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="#"><i class="fas fa-gear pe-3"></i> Settings</a></li>
-                                    <li><a class="dropdown-item" href=""><i class="fas fa-user pe-3"></i> My Profile</a></li>
-                                    <li><hr class="dropdown-divider"></li>
-                                    <li><a class="dropdown-item text-danger " data-bs-toggle="modal" data-bs-target="#logoutModal" href="#"><i class="fas fa-arrow-right-from-bracket text-danger pe-3"></i> Logout</a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
+<div class="d-none d-lg-block fix-top">
+        <div class="d-flex justify-content-around align-items-center pt-3">
+            <div>
+                <h6 class="mb-0">Hi {{ Auth::user()->name }},</h6>
+                <h2>Welcome Back</h2>
+            </div>
+            <div class="mt-2 searc-btn d-flex align-items-center gap-3">
+                <img src="./assets/images/search.svg" alt="">
+                <input type="text" placeholder="Search everything">
+            </div>
+            <div class="bell-circ shadow">
+                <a href="./notification.html" class="text-decoration-none text-black">
+                    <i class="fas fa-bell position-relative fs-3">
+                        <span class="position-absolute top-0 start-100 translate-middle p-2 bg-success border border-light rounded-circle"></span>
+                    </i>
+                </a>
+            </div>
+            <div class="d-flex pt-3">
+                <div>
+                    <img src="" alt="" width="50px" class="px-1">
+                </div>
+                <div>
+                    <h6 class="mb-0">{{ Auth::user()->name }}</h6>
+                </div>
+                <div>
+                    <!-- Top split danger button -->
+                    <div class="btn-group">
+                        <a href="" class="text-decoration-none text-black" type="button" class="dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-angle-down px-2 pt-3"></i>
+                        </a>
+                        </button>
+                        <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-gear pe-3"></i> Settings</a></li>
+                        <li><a class="dropdown-item" href=""><i class="fas fa-user pe-3"></i> My Profile</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger " data-bs-toggle="modal" data-bs-target="#logoutModal" href="#"><i class="fas fa-arrow-right-from-bracket text-danger pe-3"></i> Logout</a></li>
+                        </ul>
                     </div>
+                </div>
+            </div>
+        </div>
     </div>
     <!-- Top section of the mobile view -->
     <div class="d-flex justify-content-between align-items-center mt-4 d-lg-none container">
