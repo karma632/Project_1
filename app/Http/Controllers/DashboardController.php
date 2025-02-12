@@ -8,6 +8,6 @@ class DashboardController extends Controller
 {
     //
     public function showDash(){
-        return view('dashboard');
+        return view('osusu-pages.dashboard');
     }
 }
