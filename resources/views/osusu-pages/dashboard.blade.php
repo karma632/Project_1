@@ -27,92 +27,82 @@
                                 </div>
                                 <div class="carousel-inner">
                                     <div class="carousel-item active">
-                                    <div class="mt-5">
-                                        <div class="pt-2 ps-1">
-                                            <p class="ove-txt">Overview</p>
-                                        </div>
-                                        <div class="mt-2 shadow round-sid bal-card">
-                                            <div class="d-flex justify-content-between align-items-center p-2 text-white px-3 pt-4  ms-2">
-                                                <p class="wal-text">Save smarter, grow together</p>
-                                                <div class="wal-i">
-                                                    <i class="fas fa-wallet text-success"></i>
+                                        <div class="mt-5">
+                                            <div class="pt-2 ps-1">
+                                                <p class="ove-txt">Overview</p>
+                                            </div>
+                                            <div class="mt-2 shadow round-sid bal-card" >
+                                                <div class="d-flex justify-content-between align-items-center p-2 text-white px-3 pt-4  ms-2">
+                                                    <p class="wal-text">Save smarter, grow together</p>
+                                                    <div class="wal-i">
+                                                        <i class="fas fa-wallet text-success"></i>
+                                                    </div>
+                                                </div>
+
+                                                <!-- <div class="d-flex align-items-center p-2 text-white px-3 pt-3 ms-2">
+                                                    <p class="amt-text">Start by creating a group</p>
+                                                </div> -->
+
+                                                <div class="p-3 d-flex gap-4 pt-4 pb-4 ms-2">
+                                                    <button class="mem-bn text-white">
+                                                        <i class="fas fa-plus"></i>
+                                                            Create group
+                                                    </button>
                                                 </div>
                                             </div>
-
-                                            <div class="d-flex align-items-center p-2 text-white px-3 pt-3 ms-2">
-                                                <p class="amt-text">Start by creating a group</p>
-                                            </div>
-
-                                            <div class="p-3 d-flex gap-4 pt-4 pb-4 ms-2">
-                                                <button class="mem-bn text-white">
-                                                    <i class="fas fa-plus"></i>
-                                                    Add Members
-                                                </button>
-                                            </div>
                                         </div>
-                                    </div>
                                     </div>
                                     <div class="carousel-item">
-                                    <div class="mt-5">
-                                        <div class="pt-2 ps-1">
-                                            <p class="ove-txt">Overview</p>
-                                        </div>
-                                        <div class="mt-2 shadow round-sid bal-card-2">
-                                            <div class="d-flex justify-content-between align-items-center p-2 text-white px-3 pt-4  ms-2">
-                                                <p class="wal-text">Wallet Balance</p>
-                                                <div class="wal-i">
-                                                    <i class="fas fa-wallet text-primary"></i>
+                                        <div class="mt-5">
+                                            <div class="pt-2 ps-1">
+                                                <p class="ove-txt">Overview</p>
+                                            </div>
+                                            <div class="mt-2 shadow round-sid bal-card-2" >
+                                                <div class="d-flex justify-content-between align-items-center p-2 text-white px-3 pt-4  ms-2">
+                                                    <p class="wal-text">Save smarter, grow together</p>
+                                                    <div class="wal-i">
+                                                        <i class="fas fa-wallet text-success"></i>
+                                                    </div>
+                                                </div>
+
+                                                <!-- <div class="d-flex align-items-center p-2 text-white px-3 pt-3 ms-2">
+                                                    <p class="amt-text">Start by creating a group</p>
+                                                </div> -->
+
+                                                <div class="p-3 d-flex gap-4 pt-4 pb-4 ms-2">
+                                                    <button class="mem-bn text-white">
+                                                        <i class="fas fa-plus"></i>
+                                                            Create group
+                                                    </button>
                                                 </div>
                                             </div>
-
-                                            <div class="d-flex align-items-center justify-content-between p-2 text-white px-3 pt-3 ms-2">
-                                                <p class="amt-text"><span>₦50,000. <span class="fs-5">00</span></span></p>
-                                                <i class="show-icon fas fa-eye "></i>
-                                            </div>
-
-                                            <div class="p-3 d-flex gap-4 pt-4 pb-4 ms-2">
-                                                <button type="button" class="btn btn-light det-bn text-primary">
-                                                    <i class="fas fa-file-lines"></i>
-                                                    Details
-                                                </button>
-                                                <button class="mem-bn text-white">
-                                                    <i class="fas fa-plus"></i>
-                                                    Add Members
-                                                </button>
-                                            </div>
                                         </div>
-                                    </div>
                                     </div>
                                     <div class="carousel-item">
-                                    <div class="mt-5">
-                                        <div class="pt-2 ps-1">
-                                            <p class="ove-txt">Overview</p>
-                                        </div>
-                                        <div class="mt-2 shadow round-sid bal-card-3">
-                                            <div class="d-flex justify-content-between align-items-center p-2 text-white px-3 pt-4  ms-2">
-                                                <p class="wal-text">Wallet Balance</p>
-                                                <div class="wal-i">
-                                                    <i class="fas fa-wallet text-danger"></i>
+                                        <div class="mt-5">
+                                            <div class="pt-2 ps-1">
+                                                <p class="ove-txt">Overview</p>
+                                            </div>
+                                            <div class="mt-2 shadow round-sid bal-card-3" >
+                                                <div class="d-flex justify-content-between align-items-center p-2 text-white px-3 pt-4  ms-2">
+                                                    <p class="wal-text">Save smarter, grow together</p>
+                                                    <div class="wal-i">
+                                                        <i class="fas fa-wallet text-success"></i>
+                                                    </div>
+                                                </div>
+
+                                                <!-- <div class="d-flex align-items-center p-2 text-white px-3 pt-3 ms-2">
+                                                    <p class="amt-text">Start by creating a group</p>
+                                                </div> -->
+
+                                                <div class="p-3 d-flex gap-4 pt-4 pb-4 ms-2">
+                                                    <button class="mem-bn text-white">
+                                                        <i class="fas fa-plus"></i>
+                                                            Create group
+                                                    </button>
                                                 </div>
                                             </div>
-
-                                            <div class="d-flex align-items-center justify-content-between p-2 text-white px-3 pt-3 ms-2">
-                                                <p class="amt-text"><span>₦50,000. <span class="fs-5">00</span></span></p>
-                                                <i class="show-icon fas fa-eye "></i>
-                                            </div>
-
-                                            <div class="p-3 d-flex gap-4 pt-4 pb-4 ms-2">
-                                                <button type="button" class="btn btn-light det-bn text-danger">
-                                                    <i class="fas fa-file-lines"></i>
-                                                    Details
-                                                </button>
-                                                <button class="mem-bn text-white">
-                                                    <i class="fas fa-plus"></i>
-                                                    Add Members
-                                                </button>
-                                            </div>
                                         </div>
-                                    </div>
                                     </div>
                                 </div>
                             </div>

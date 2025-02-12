@@ -52,6 +52,7 @@ input{
 
 .round-sid{
     border-radius: 15px;
+    padding-bottom: 3rem;
 }
 
 .det-bn{
@@ -63,6 +64,8 @@ input{
     border: 3px solid white;
     border-radius: 9px;
     width: 9rem;
+    padding: 12px 10px;
+    margin: auto;
 }
 
 .wal-i{

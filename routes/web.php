@@ -19,6 +19,8 @@ Route::post('/login', [AuthController::class, 'login'])->name('login');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 //to display the dashboard
-Route::get('/dashboard', [DashboardController::class, 'showdash'])->name('show.dash');
+Route::middleware(['auth'])->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'showdash'])->name('show.dash'); 
+});
 
 
