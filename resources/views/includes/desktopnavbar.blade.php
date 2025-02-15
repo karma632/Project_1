@@ -9,22 +9,23 @@
         <div class="dashboard-list d-none d-lg-block">
             <ul class="list-unstyled">
                 <li class="py-3 icon-s">
-                    <a href="/dashboard" class="icon-a">
-                        <i class="fas fa-grip px-4"></i> Dashboard
+                    <a href="/dashboard" class="icon-a d-flex justify-content-between">
+                        <div class="icon-s1"><i class="fas fa-grip px-4"></i> Dashboard</div>
                     </a>
                 </li>
+                
                 <li class="py-3 icon-s">
-                    <a href="/group-page" class="icon-a">
-                        <i class="fas fa-wallet px-4"></i>
-                        Circle
+                    <a href="/groups/check" class="icon-a d-flex justify-content-between">
+                        <div class="icon-s1"><i class="fas fa-wallet px-4"></i> Circle</div>
                     </a>
                 </li>
+
                 <li class="py-3 icon-s">
-                    <a href="./tranx.html" class="icon-a">
-                        <i class="fas fa-arrow-right-arrow-left px-4"></i>
-                        Transactions
+                    <a href="" class="icon-a d-flex justify-content-between">
+                        <div class="icon-s1"><i class="fas fa-arrow-right-arrow-left px-4"></i>Transactions</div>
                     </a>
                 </li>
+
                 <li class="py-3 icon-s">
                     <a href="" class="icon-a d-flex justify-content-between">
                         <div class="icon-s1"><i class="fas fa-piggy-bank px-4"></i>Deposit</div>

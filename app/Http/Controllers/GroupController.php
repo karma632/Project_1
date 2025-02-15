@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Auth;
 
 class GroupController extends Controller
 {
-        public function createGroup(Request $request)
+    public function createGroup(Request $request)
     {
         
         $request->validate([
@@ -50,10 +50,22 @@ class GroupController extends Controller
             'group_id' => $group->id,
             'balance' => 0.00,
         ]);
-
+        
         // Redirect the user to the group page
-        return redirect()->route('show.group', $group->id);
+        return redirect()->route('show.group');
     }
+
+    public function checkUserGroups()
+    {
+        $user = Auth::id(); // Get the authenticated user's ID
+
+        // Get groups where the user is the admin
+        $groups = Group::where('created_by', $user)->get(); 
+
+        // Pass the groups to the view
+        return view('osusu-pages.group', compact('groups'));
+    }
+
 }
 
 

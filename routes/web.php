@@ -30,6 +30,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'showDash'])->name('show.dash');
     Route::post('/groups', [GroupController::class, 'createGroup'])->name('createGroup');
     Route::get('/group-page', [DashboardController::class, 'showGroup'])->name('show.group');
+    Route::get('/groups/check', [GroupController::class, 'checkUserGroups'])->name('checkGroups');
 
 });
 

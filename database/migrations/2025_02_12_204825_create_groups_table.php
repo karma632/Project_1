@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('groups', function (Blueprint $table) {
             $table->id(); // Primary key
             $table->string('group_name'); // Group name
+            $table->unsignedBigInteger('created_by')->nullable();
             $table->foreignId('admin_id')->constrained('users')->onDelete('cascade'); // Foreign key that makes the user creating the group then gives it the admin id with cascade delete
             $table->timestamps(); // Created at and updated at timestamps
         });        

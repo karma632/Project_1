@@ -1,6 +1,9 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\Group;
+use Illuminate\Support\Facades\Auth;
+
 
 use Illuminate\Http\Request;
 
@@ -11,7 +14,19 @@ class DashboardController extends Controller
         return view('osusu-pages.dashboard');
     }
 
-    public function showGroup(){
-        return view('osusu-pages.group');
-    }
+    // public function showGroup(){
+    //     return view('osusu-pages.group');
+    // }
+
+    public function showGroup()
+{
+    $user = Auth::id(); // Get the logged-in user ID
+
+    // Fetch all groups created by or associated with the user
+    $groups = Group::where('created_by', $user)->get();
+
+    // Return the view with the groups
+    return view('osusu-pages.group', compact('groups'));
+}
+
 }
