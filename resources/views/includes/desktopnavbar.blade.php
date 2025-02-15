@@ -9,12 +9,12 @@
         <div class="dashboard-list d-none d-lg-block">
             <ul class="list-unstyled">
                 <li class="py-3 icon-s">
-                    <a href="./dash.html" class="icon-a">
+                    <a href="/dashboard" class="icon-a">
                         <i class="fas fa-grip px-4"></i> Dashboard
                     </a>
                 </li>
                 <li class="py-3 icon-s">
-                    <a href="" class="icon-a">
+                    <a href="/group-page" class="icon-a">
                         <i class="fas fa-wallet px-4"></i>
                         Circle
                     </a>

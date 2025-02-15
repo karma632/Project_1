@@ -6,6 +6,16 @@
 
 @section('content')
 <div class="container cont-top">
+
+    {{-- validation errors --}}
+        @if ($errors->any())
+        <ul class="alert alert-danger p-3">
+            @foreach ($errors->all() as $error )
+                <p class="mb-0 text-danger">{{$error}}</p>
+            @endforeach
+        </ul>
+    @endif
+
     <div class="row">
         <!-- Balance Side -->
         <div class="col-lg-6">
@@ -206,24 +216,27 @@
     </div>
 
     <!-- modal to create group -->
-    <div class="modal fade" id="createGroupModal" tabindex="-1" aria-labelledby="createGroupModalLabel" aria-hidden="true">
+    <div class="modal fade " id="createGroupModal" tabindex="-1" aria-labelledby="createGroupModalLabel" aria-hidden="true" >
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
-        <form action="{{ route('createGroup') }}" method="POST">
+        
+        <form action="{{ route('createGroup') }}"   method="POST" id="group-create">
             @csrf
+
+           
             <div class="modal-header">
             <h5 class="modal-title" id="createGroupModalLabel">Create Group</h5>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-            <div class="mb-3">
-                <label for="group-name" class="form-label">Group Name</label>
-                <input type="text" class="form-control" id="group-name" name="group_name" required>
-            </div>
+                <div class="mb-3">
+                    <label for="group-name" class="form-label">Group Name</label>
+                    <input type="text" name="group_name" class="form-control">
+                </div>
             </div>
             <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-            <button type="submit" class="btn btn-success">Create Group</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-success">Create Group</button>
             </div>
         </form>
         </div>

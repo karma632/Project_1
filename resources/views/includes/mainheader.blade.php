@@ -41,27 +41,31 @@
             </div>
         </div>
     </div>
+
+    
+
     <!-- Top section of the mobile view -->
     <div class="d-flex justify-content-between align-items-center mt-4 d-lg-none container">
-                    <div class="ps-1">
-                        <p class="mb-1 top-text">Hi {{ Auth::user()->name }},</p>
-                        <h1 class="sec-text">Welcome Back</h1>
-                    </div>
-                    <div class="d-flex align-items-center gap-4">
-                        <div class="bell-circ shadow">
-                            <a href="./notification.html">
-                                <i class="fas fa-bell position-relative ">
-                                    <span class="position-absolute top-0 start-100 translate-middle p-2 bg-success border border-light rounded-circle">
-                                        <span class="visually-hidden">New alerts</span>
-                                      </span>
-                                </i>
-                            </a>
-                        </div>
-                        <div >
-                            <img src="./assets/images/Ellipse 32.svg" alt="">
-                        </div>
-                    </div>
+        <div class="ps-1">
+            <p class="mb-1 top-text">Hi {{ Auth::user()->name }},</p>
+            <h1 class="sec-text">Welcome Back</h1>
+        </div>
+        <div class="d-flex align-items-center gap-4">
+            <div class="bell-circ shadow">
+                <a href="./notification.html">
+                    <i class="fas fa-bell position-relative ">
+                        <span class="position-absolute top-0 start-100 translate-middle p-2 bg-success border border-light rounded-circle">
+                            <span class="visually-hidden">New alerts</span>
+                            </span>
+                    </i>
+                </a>
+            </div>
+            <div >
+                <img src="./assets/images/Ellipse 32.svg" alt="">
+            </div>
+        </div>
     </div>
+
     <div class="d-lg-block green-dark1">
                     <hr class="green-dark mt-0">
     </div>

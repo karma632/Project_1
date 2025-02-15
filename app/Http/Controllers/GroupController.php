@@ -14,11 +14,22 @@ class GroupController extends Controller
 {
         public function createGroup(Request $request)
     {
+        
         $request->validate([
-            'group_name' => 'required|string|max:255',
+            'group_name' => 'required|string|max:255|unique:groups,group_name',
         ]);
 
+
         $user = Auth::user(); // Get the authenticated user
+
+        // Check if the group name already exists in the database
+        $groupExists = false;
+
+        if($groupExists){
+            // Display error message on the form
+            session()->flash('danger');
+            return view('osusu-pages.dashboard');
+        }
 
         // Create the group
         $group = Group::create([
@@ -41,7 +52,7 @@ class GroupController extends Controller
         ]);
 
         // Redirect the user to the group page
-        return redirect()->route('group.show', $group->id);
+        return redirect()->route('show.group', $group->id);
     }
 }
 

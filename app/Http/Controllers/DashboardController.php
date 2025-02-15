@@ -10,4 +10,8 @@ class DashboardController extends Controller
     public function showDash(){
         return view('osusu-pages.dashboard');
     }
+
+    public function showGroup(){
+        return view('osusu-pages.group');
+    }
 }

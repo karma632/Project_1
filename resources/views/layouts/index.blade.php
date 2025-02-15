@@ -14,7 +14,7 @@
     <div class="container-fluid">
         <div class="row">
 
-            @include('includes.bigheader')
+            @include('includes.desktopnavbar')
 
             @include('includes.sidebar')
 
