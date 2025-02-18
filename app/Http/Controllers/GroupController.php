@@ -14,13 +14,13 @@ class GroupController extends Controller
 {
     public function createGroup(Request $request)
     {
-        
+       // validates the group name to make sure it's not duplicated  
         $request->validate([
             'group_name' => 'required|string|max:255|unique:groups,group_name',
         ]);
 
-
-        $user = Auth::user(); // Get the authenticated user
+        // Get the authenticated user
+        $user = Auth::user(); 
 
         // Check if the group name already exists in the database
         $groupExists = false;
@@ -57,9 +57,10 @@ class GroupController extends Controller
 
     public function checkUserGroups()
     {
-        $user = Auth::id(); // Get the authenticated user's ID
+        // Get the authenticated user's ID
+        $user = Auth::id(); 
 
-        // Get groups where the user is the admin
+        // Get groups where the user is the admin to check if there is any
         $groups = Group::where('created_by', $user)->get(); 
 
         // Pass the groups to the view

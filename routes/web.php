@@ -27,9 +27,13 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 //to display the dashboard
 Route::middleware(['auth'])->group(function () {
+    //route to show dashboard
     Route::get('/dashboard', [DashboardController::class, 'showDash'])->name('show.dash');
+    //route to create group
     Route::post('/groups', [GroupController::class, 'createGroup'])->name('createGroup');
+    //route to show group
     Route::get('/group-page', [DashboardController::class, 'showGroup'])->name('show.group');
+    //route to check group
     Route::get('/groups/check', [GroupController::class, 'checkUserGroups'])->name('checkGroups');
 
 });

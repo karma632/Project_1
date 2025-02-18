@@ -19,14 +19,15 @@ class DashboardController extends Controller
     // }
 
     public function showGroup()
-{
-    $user = Auth::id(); // Get the logged-in user ID
+    {
+        // Get the logged-in user ID
+        $user = Auth::id(); 
 
-    // Fetch all groups created by or associated with the user
-    $groups = Group::where('created_by', $user)->get();
+        // Fetch all groups created by or associated with the user then passing it to the create function
+        $groups = Group::where('created_by', $user)->get();
 
-    // Return the view with the groups
-    return view('osusu-pages.group', compact('groups'));
-}
+        // Return the view with the groups
+        return view('osusu-pages.group', compact('groups'));
+    }
 
 }

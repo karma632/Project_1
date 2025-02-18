@@ -21,23 +21,23 @@
                 </li>
 
                 <li class="py-3 icon-s">
-                    <a href="" class="icon-a d-flex justify-content-between">
+                    <a href="#" class="icon-a d-flex justify-content-between">
                         <div class="icon-s1"><i class="fas fa-arrow-right-arrow-left px-4"></i>Transactions</div>
                     </a>
                 </li>
 
                 <li class="py-3 icon-s">
-                    <a href="" class="icon-a d-flex justify-content-between">
+                    <a href="#" class="icon-a d-flex justify-content-between">
                         <div class="icon-s1"><i class="fas fa-piggy-bank px-4"></i>Deposit</div>
                     </a>
                 </li>
                 <li class="py-3 icon-s">
-                    <a href="" class="icon-a d-flex justify-content-between">
+                    <a href="#" class="icon-a d-flex justify-content-between">
                         <div><i class="fas fa-money-bill-transfer px-4"></i>Transfer</div>
                     </a>
                 </li>
                 <li class="py-3 icon-s">
-                    <a href="" class="icon-a d-flex justify-content-between">
+                    <a href="#" class="icon-a d-flex justify-content-between">
                         <div>
                             <i class="fas fa-user px-4"></i>
                             My Account
