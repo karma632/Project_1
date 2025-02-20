@@ -6,14 +6,21 @@
 
 @section('content')
 <div class="container cont-top">
-
+    <!-- error messeage for group creation -->
     {{-- validation errors --}}
         @if ($errors->any())
-        <ul class="alert alert-danger p-3">
+        <ul class="alert alert-danger p-3" id="AllMessage">
             @foreach ($errors->all() as $error )
                 <p class="mb-0 text-danger">{{$error}}</p>
             @endforeach
         </ul>
+    @endif
+
+    <!-- error message to show that the user can only create one group -->
+    @if (session('danger'))
+        <div class="alert alert-danger" id="AllMessage">
+            {{ session('danger') }}
+        </div>
     @endif
 
     <div class="row">
@@ -217,28 +224,33 @@
 
     <!-- modal to create group -->
     <div class="modal fade " id="createGroupModal" tabindex="-1" aria-labelledby="createGroupModalLabel" aria-hidden="true" >
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-        
-        <form action="{{ route('createGroup') }}"   method="POST" id="group-create">
-            @csrf
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+            
+            <form action="{{ route('createGroup') }}"   method="POST" id="group-create">
+                @csrf
 
-           
-            <div class="modal-header">
-            <h5 class="modal-title" id="createGroupModalLabel">Create Group</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <div class="mb-3">
-                    <label for="group-name" class="form-label">Group Name</label>
-                    <input type="text" name="group_name" class="form-control">
+                @if (session('error'))
+                    <div class="alert alert-danger" id="AllMessage">
+                        {{ session('error') }}
+                    </div>
+                @endif
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="createGroupModalLabel">Create Group</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                <button type="submit" class="btn btn-success">Create Group</button>
-            </div>
-        </form>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="group-name" class="form-label">Group Name</label>
+                        <input type="text" name="group_name" class="form-control">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-success">Create Group</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>

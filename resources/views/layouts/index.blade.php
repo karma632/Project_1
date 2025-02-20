@@ -27,44 +27,6 @@
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
-   <script>
-        $(document).ready(function () {
-            $('.show-icon').click(function (e) {
-                e.preventDefault();
-
-                $check = $(this).hasClass('fa-eye');
-
-                if($check == true) {
-                    $(this).removeClass('fa-eye');
-                    $(this).addClass('fa-eye-slash');
-                    $('.amt-text').hide();
-                    $(this).before('<p class="fw-bold asterick">*******</p>');
-                } else {
-                    $(this).removeClass('fa-eye-slash');
-                    $(this).addClass('fa-eye');
-                    $('.amt-text').show();
-                    $('.asterick').remove();
-                }
-            });
-
-            $('.sec-show').click(function (e) {
-                e.preventDefault();
-
-                $check = $(this).hasClass('fa-eye');
-
-                if($check == true) {
-                    $(this).removeClass('fa-eye');
-                    $(this).addClass('fa-eye-slash');
-                    $('.t-baln').hide();
-                    $(this).before('<p class="fw-bold asterick">*******</p>');
-                } else {
-                    $(this).removeClass('fa-eye-slash');
-                    $(this).addClass('fa-eye');
-                    $('.t-baln').show();
-                    $('.asterick').remove();
-                }
-            });
-        });
-   </script>
+   <script src="{{ asset('assets/js/script2.js') }}"></script>
 </body>
 </html>

@@ -35,7 +35,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/group-page', [DashboardController::class, 'showGroup'])->name('show.group');
     //route to check group
     Route::get('/groups/check', [GroupController::class, 'checkUserGroups'])->name('checkGroups');
-
+    //route to add members to the group
+    Route::post('/groups/addmembers', [GroupController::class, 'addMember'])->name('addMember');
+    //route to display all the members of the group
+    Route::get('/groups/showmembers', [GroupController::class, 'showMembers'])->name('showmembers');
 });
 
 

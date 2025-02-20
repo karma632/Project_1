@@ -22,6 +22,13 @@ class GroupController extends Controller
         // Get the authenticated user
         $user = Auth::user(); 
 
+        $hasGroup = Group::where('admin_id', $user->id)->exists();
+
+        if($hasGroup) {
+            session()->flash('danger', 'You can only create one group');
+            return view('osusu-pages.dashboard');
+        }
+
         // Check if the group name already exists in the database
         $groupExists = false;
 
@@ -50,9 +57,11 @@ class GroupController extends Controller
             'group_id' => $group->id,
             'balance' => 0.00,
         ]);
+
+        
         
         // Redirect the user to the group page
-        return redirect()->route('show.group');
+        return redirect()->route('show.group')->with('status', 'Group created successfully.');
     }
 
     public function checkUserGroups()
