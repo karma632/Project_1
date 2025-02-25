@@ -21,7 +21,7 @@
                             </a>
                         </li>
                         <li class="py-3 icon-s">
-                            <a href="/group-page" class="icon-a">
+                            <a href="{{ route('show.group') }}" class="icon-a">
                                 <i class="fas fa-wallet px-4"></i>
                                 Circle
                             </a>
@@ -60,3 +60,5 @@
         </div>
     </div>
 </div>
+
+

@@ -36,9 +36,13 @@ $(document).ready(function () {
     });
 });
 
+
+// script for removing the error or success messages after 2 secs
 setTimeout(function() {
     var successMessage = document.getElementById("AllMessage");
     if (successMessage) {
         successMessage.style.display = "none";
     }
 }, 2000);
+
+

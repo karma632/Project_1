@@ -64,18 +64,20 @@ class GroupController extends Controller
         return redirect()->route('show.group')->with('status', 'Group created successfully.');
     }
 
-    public function checkUserGroups()
+    public function showGroup()
     {
-        // Get the authenticated user's ID
-        $user = Auth::id(); 
+        $userId = Auth::id();
 
-        // Get groups where the user is the admin to check if there is any
-        $groups = Group::where('created_by', $user)->get(); 
+        // Fetch groups where the user is the creator OR a member
+        $groups = Group::where('created_by', $userId)
+            ->orWhereHas('members', function ($query) use ($userId) {
+                $query->where('user_id', $userId);
+            })
+            ->with(['members.user', 'wallet']) // Eager load members and their user details, plus wallet
+            ->get();
 
-        // Pass the groups to the view
         return view('osusu-pages.group', compact('groups'));
     }
-
 }
 
 

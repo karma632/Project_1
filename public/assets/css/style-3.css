@@ -269,6 +269,10 @@ input{
     width: 23%;
 }
 
+.modal-backdrop {
+    --bs-backdrop-zindex: 100 !important;
+}
+
 @media (min-width: 992px) { 
     .cont-top{
         margin-top: 8rem;

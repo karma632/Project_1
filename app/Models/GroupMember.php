@@ -11,7 +11,9 @@ class GroupMember extends Model
     // Define the relationship with the group
     public function group()
     {
-        return $this->belongsTo(Group::class);
+        // return $this->belongsTo(Group::class);
+        return $this->hasMany(GroupMember::class, 'group_id');
+        // return $this->belongsTo(User::class, 'user_id');
     }
 
     // Define the relationship with the user
