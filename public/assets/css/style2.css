@@ -30,7 +30,7 @@
     margin: 0 auto;
 }
 .dashboard-list {
-    padding-top: 60px;
+    padding-top: 20px;
 }
 .logout-btn{
     border: 1px solid red;
@@ -82,7 +82,58 @@
     font-size: 10px;
 }
 
+.group-box{
+    border-radius: 18px;
+    padding-bottom: 2rem;   
+}
 
+
+
+.group-btn{
+    border: 1px solid#7AC231;
+    border-radius: 10px;
+    padding: 10px 10px;
+    color: #7AC231;
+    background-color: white;
+}
+.group-btn:hover {
+    color: white;
+    background-color:#7AC231;
+}
+
+.group-btn3{
+    border: 1px solid red;
+    border-radius: 10px;
+    padding: 10px 20px;
+    color: red;
+    background-color: white;
+}
+.group-btn3:hover {
+    color: white;
+    background-color: red;
+}
+
+.group-btn0{
+    border: 1px solid red;
+    color: white;
+    background-color: red;
+    border-radius: 23px;
+    padding: 7px 11px;
+}
+
+.members-card{
+    background-color:#7AC231;
+    color: white;
+    padding: 10px;
+    border-radius: 11px;
+}
+
+.members-card h2{
+    font-size: 20px;
+}
+
+
+  
 
 /* Extra small devices (phones, 600px and down) */
 @media only screen and (max-width: 600px) {

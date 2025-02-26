@@ -1,12 +1,21 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AddmembersController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GroupController;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+
+
 
 Route::get('/', function () {
-    return view('welcome');
+    if (Auth::check()) {
+        return redirect()->route('show.dash'); // Redirect authenticated users to the dashboard
+    }
+    return redirect()->route('show.login'); // Redirect unauthenticated users to the login page
 });
+
 
 //route for showing the register page and login page
 Route::get('/register', [AuthController::class, 'showRegister'])->name('show.register');
@@ -19,6 +28,19 @@ Route::post('/login', [AuthController::class, 'login'])->name('login');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 //to display the dashboard
-Route::get('/dashboard', [DashboardController::class, 'showdash'])->name('show.dash');
+Route::middleware(['auth'])->group(function () {
+    //route to show dashboard
+    Route::get('/dashboard', [DashboardController::class, 'showDash'])->name('show.dash');
+
+    //route to create group
+    Route::post('/groups', [GroupController::class, 'createGroup'])->name('createGroup');
+
+    //route to show group
+    Route::get('/group-page', [GroupController::class, 'showGroup'])->name('show.group');
+
+    //route to add members to a group
+    Route::post('group/addmembers', [AddmembersController::class, 'addMember'])->name('addMember');
+ 
+});
 
 

@@ -22,10 +22,10 @@
 
     <div class="d-flex justify-content-center">
         <form action="{{route('login')}}" method="POST">
-        {{-- csrf to prevent cross site request forgery --}}
+        <!-- {{-- csrf to prevent cross site request forgery --}} -->
         @csrf
 
-            {{-- validation errors --}}
+            <!-- {{-- validation errors --}} -->
             @if ($errors->any())
                 <ul class="alert alert-danger p-3">
                     @foreach ($errors->all() as $error )
@@ -34,9 +34,9 @@
                 </ul>
             @endif
 
-            {{-- success message for  new user registered --}}
+            <!-- {{-- success message for  new user registered --}} -->
             @if(session('success'))
-                <div id="successMessage" class="alert alert-success text-center" style="color:#5E9E28;">
+                <div id="AllMessage" class="alert alert-success text-center" style="color:#5E9E28;">
                     {{ session('success') }}
                 </div>
             @endif
@@ -70,10 +70,10 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.min.js" integrity="sha512-ykZ1QQr0Jy/4ZkvKuqWn4iF3lqPZyij9iRv6sGqLRdTPkY69YX6+7wvVGmsdBbiIfN/8OdsI7HABjvEok6ZopQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
-     {{-- Hide the success message after 2 seconds --}}
+     <!-- {{-- Hide the success message after 2 seconds --}} -->
     <script>
         setTimeout(function() {
-            var successMessage = document.getElementById("successMessage");
+            var successMessage = document.getElementById("AllMessage");
             if (successMessage) {
                 successMessage.style.display = "none";
             }

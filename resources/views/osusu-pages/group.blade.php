@@ -1,0 +1,108 @@
+@extends('layouts.index')
+
+@section('title')
+    Circle page
+@endsection
+
+@section('content')
+    <div class="container cont-top">
+
+        <!-- success message for group created succesfully -->
+        @if (session('status'))
+            <div class="alert alert-success" id="AllMessage">
+                {{ session('status') }}
+            </div>
+        @endif
+
+        @if (session('error'))
+            <div class="alert alert-danger" id="AllMessage">
+                {{ session('error') }}
+            </div>
+        @endif
+
+        
+
+        @if ($groups->isEmpty())
+            <div class="alert alert-warning p-3">
+                <p>No groups yet. Create or be added to a group to get started!</p>
+            </div>
+        @else
+            @foreach ($groups as $group)
+                <div class="row mb-4">
+                    <!-- Group Wallet -->
+                    <div class="col-lg-6">
+                        <div class="mt-3 pb-3 shadow round-sid text-center">
+                            <div class="p-3">
+                                <p>{{ $group->group_name }}</p>
+                                <div class="d-flex justify-content-center gap-3 align-items-center">
+                                    <h1 class="t-baln">₦{{ number_format($group->wallet->balance, 2) }}</h1>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pt-5 d-flex justify-content-evenly">
+                            <button class="d-flex gap-2 group-btn">
+                                <i class="fas fa-arrow-up pt-1"></i>
+                                <p class="mb-0">Pay in</p>
+                            </button>
+                            <button class="d-flex gap-2 group-btn" data-bs-toggle="modal" data-bs-target="#addMembersModal_{{ $group->id }}">
+                                <i class="fas fa-plus pt-1"></i>
+                                <p class="mb-0">Add members</p>
+                            </button>
+                            <button class="d-flex gap-2 group-btn3">
+                                <i class="fas fa-arrow-down pt-1"></i>
+                                <p class="mb-0">Pay out</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Members Card -->
+                    <div class="col-lg-6 pt-4">
+                        @if ($group->members->isEmpty())
+                            <p>No members yet.</p>
+                        @else
+                            @foreach ($group->members as $member)
+                                <div class="members-card d-flex justify-content-between mb-2">
+                                    <div>
+                                        <h2 class="pt-1">{{ $member->user->name ?? 'Unknown' }}</h2>
+                                    </div>
+                                    <div class="d-flex gap-4">
+                                        <p class="mb-0 pt-2" style="color: greenyellow;">+ ₦0.00</p>
+                                        <button class="d-flex gap-2 group-btn0">
+                                            <i class="fas fa-minus pt-1"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            @endforeach
+                        @endif
+                    </div>
+                </div>
+
+                <!-- Add Members Modal -->
+                <div class="modal fade" id="addMembersModal_{{ $group->id }}" tabindex="-1" aria-labelledby="addMembersModalLabel_{{ $group->id }}" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <form action="{{ route('addMember', $group->id) }}" method="POST">
+                                @csrf
+                                <input type="hidden" name="group_id" value="{{ $group->id }}">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="addMembersModalLabel_{{ $group->id }}">Add Members to {{ $group->group_name }}</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="mb-3">
+                                        <label for="user_email" class="form-label">Member's Email</label>
+                                        <input type="email" name="user_email" id="user_email" placeholder="Enter new member's email" required class="form-control">
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                    <button type="submit" class="btn btn-success">Add Member</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        @endif
+    </div>
+@endsection

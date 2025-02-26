@@ -35,7 +35,7 @@
 
             <div class="mb-3 ">
                 <label for="name" class="form-label">Name</label>
-                <input type="text" name="name" class="form-control" id="exampleInputEmail1" placeholder="Enter your lastname" required value="{{ old('name')}}">
+                <input type="text" name="name" class="form-control" id="exampleInputEmail1" placeholder="Enter your Fullname" required value="{{ old('name')}}">
             </div>
 
             <div class="mb-3 ">
