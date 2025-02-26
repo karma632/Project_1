@@ -156,6 +156,7 @@
                             </div>
                             <div>
                                 <h6 class="mb-0">{{ Auth::user()->name }}</h6>
+                                <h7>User</h7>
                             </div>
                             <div>
                                 <!-- Top split danger button -->
@@ -200,11 +201,6 @@
                     <hr class="green-dark mt-0">
                 </div>
                <div class="container cont-top">
-                    <!-- Search Button -->
-                    <div class="mt-2 search-btn d-flex align-items-center gap-3 d-md-none">
-                        <img src="./assets/images/search.svg" alt="">
-                        <input type="text" placeholder="Search everything">
-                    </div>
                     <div class="row">
                         <!-- Balance Side -->
                         <div class="col-lg-6">
