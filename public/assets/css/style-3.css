@@ -2,7 +2,6 @@ h1 p {
     font-family:"DM Sans", sans-serif;
 }
 
-
 a{
     text-decoration: none !important;
     color: black !important;
@@ -80,11 +79,11 @@ input{
 }
 
 .bal-card-2{
-    background: linear-gradient(to right, #8989f0,#2331b2 );
+    background: linear-gradient(to right, #03D17A,#7AC231 );
 }
 
 .bal-card-3{
-    background: linear-gradient(to right, #f08989,#ef4360 );
+    background: linear-gradient(to right, #03D17A,#7AC231  );
 }
 
 .carousel-indicators{
@@ -273,7 +272,17 @@ input{
     --bs-backdrop-zindex: 100 !important;
 }
 
-@media (min-width: 992px) { 
+.durationtab{
+    width: 15rem;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    border-radius: 5px;
+    border: 1px solid lightgrey;
+    outline: none;
+}
+
+
+@media (min-width: 992px) {
     .cont-top{
         margin-top: 8rem;
     }

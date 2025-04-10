@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\DashboardWallet;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -49,15 +50,23 @@ class AuthController extends Controller
         ]);
 
         //attempt used because we want to login with the info thy have provided via the registe form
-        if (Auth::attempt($validated )){
-            $request->session()->regenerate();
+        if (Auth::attempt($validated)) {
+        $request->session()->regenerate();
 
-            return redirect()->route('show.dash');
-        }
+        // Create the Dashboard wallet after login
+        $user = Auth::user(); // Get the logged-in user
+        DashboardWallet::firstOrCreate(
+            ['user_id' => $user->id],
+            ['balance' => 100000.00] // Default balance
+        );
+
+        return redirect()->route('show.dash');
+    }
 
         throw \Illuminate\Validation\ValidationException::withMessages([
             'message' => 'Sorry incorrect Credentials'
         ]);
+
     }
 
     public function logout(Request $request)

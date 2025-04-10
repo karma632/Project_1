@@ -1,4 +1,4 @@
-    {{-- header section --}}
+{{-- header section --}}
 <div class="d-none d-lg-block fix-top">
         <div class="d-flex justify-content-around align-items-center pt-3">
             <div>
@@ -10,7 +10,7 @@
                 <input type="text" placeholder="Search everything">
             </div>
             <div class="bell-circ shadow">
-                <a href="./notification.html" class="text-decoration-none text-black">
+                <a href="#" class="text-decoration-none text-black">
                     <i class="fas fa-bell position-relative fs-3">
                         <span class="position-absolute top-0 start-100 translate-middle p-2 bg-success border border-light rounded-circle"></span>
                     </i>
@@ -34,7 +34,7 @@
                         <li><a class="dropdown-item" href="#"><i class="fas fa-gear pe-3"></i> Settings</a></li>
                         <li><a class="dropdown-item" href=""><i class="fas fa-user pe-3"></i> My Profile</a></li>
                         <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item text-danger " data-bs-toggle="modal" data-bs-target="#logoutModal" href="#"><i class="fas fa-arrow-right-from-bracket text-danger pe-3"></i> Logout</a></li>
+                        <li><a class="dropdown-item text-danger logout-btn1 " data-bs-toggle="modal" data-bs-target="#logoutModal" href="#"><i class="fas fa-arrow-right-from-bracket text-danger pe-3"></i> Logout</a></li>
                         </ul>
                     </div>
                 </div>
@@ -42,7 +42,7 @@
         </div>
     </div>
 
-    
+
 
     <!-- Top section of the mobile view -->
     <div class="d-flex justify-content-between align-items-center mt-4 d-lg-none container">
@@ -61,12 +61,12 @@
                 </a>
             </div>
             <div >
-                <img src="./assets/images/Ellipse 32.svg" alt="">
+                {{-- <img src="./assets/images/Ellipse 33.svg" alt=""> --}}
             </div>
         </div>
     </div>
 
-    
+
 
     <div class="d-lg-block green-dark1">
                     <hr class="green-dark mt-0">

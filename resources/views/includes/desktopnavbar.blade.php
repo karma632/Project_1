@@ -13,7 +13,7 @@
                         <div class="icon-s1"><i class="fas fa-grip px-4"></i> Dashboard</div>
                     </a>
                 </li>
-                
+
                 <li class="py-3 icon-s">
                     <a href="{{ route('show.group') }}" class="icon-a d-flex justify-content-between">
                         <div class="icon-s1"><i class="fas fa-wallet px-4"></i> Circle</div>

@@ -50,10 +50,10 @@
                                 </div>
                             </a>
                         </li>
-                        <button class="my-5 mx-4 logout-btn" type="button" data-bs-toggle="modal" data-bs-target="#logoutModal">>
+                        {{-- <button class="my-5 mx-4 logout-btn" type="button" data-bs-toggle="modal" data-bs-target="#logoutModal">>
                             <i class="fas fa-arrow-right-from-bracket px-1"></i>
                             Logout
-                        </button>
+                        </button> --}}
                     </ul>
                 </div>
             </div>

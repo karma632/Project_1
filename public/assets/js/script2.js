@@ -26,7 +26,7 @@ $(document).ready(function () {
             $(this).removeClass('fa-eye');
             $(this).addClass('fa-eye-slash');
             $('.t-baln').hide();
-            $(this).before('<p class="fw-bold asterick">*******</p>');
+            $(this).before('<p class="fw-bold asterick">************</p>');
         } else {
             $(this).removeClass('fa-eye-slash');
             $(this).addClass('fa-eye');

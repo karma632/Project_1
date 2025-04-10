@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade'); // Cascade delete if the user is deleted
             $table->string('role')->default('member'); // Role within the group (e.g., 'member', 'admin')
             $table->timestamps(); // Created at and updated at timestamps
-        });        
+        });
     }
 
     /**

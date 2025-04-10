@@ -26,99 +26,34 @@
     <div class="row">
         <!-- Balance Side -->
         <div class="col-lg-6">
-            <div class="mt-3 pb-3 shadow round-sid text-center">
+            <div class="mt-3 pb-3 shadow round-sid text-center bal-main">
                 <div class="p-3">
                     <p>Total Balance</p>
                     <div class="d-flex justify-content-center gap-3 align-items-center">
-                        <h1 class="t-baln">₦2,985.67</h1>
+                        <h1 class="t-baln">₦{{ number_format($dashboardWallet->balance ?? 0,2) }}</h1>
                         <i class=" sec-show fas fa-eye"></i>
                     </div>
                 </div>
             </div>
             <!-- Balance Card -->
-            <div id="carouselExampleIndicators" class="carousel slide">
-                <div class="carousel-indicators">
-                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
-                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
-                </div>
-                <div class="carousel-inner">
-                    <div class="carousel-item active">
-                        <div class="mt-5">
-                            <div class="pt-2 ps-1">
-                                <p class="ove-txt">Overview</p>
-                            </div>
-                            <div class="mt-2 shadow round-sid bal-card" >
-                                <div class="d-flex justify-content-between align-items-center p-2 text-white px-3 pt-4  ms-2">
-                                    <p class="wal-text">Save smarter, grow together</p>
-                                    <div class="wal-i">
-                                        <i class="fas fa-wallet text-success"></i>
-                                    </div>
-                                </div>
-
-                                <!-- <div class="d-flex align-items-center p-2 text-white px-3 pt-3 ms-2">
-                                    <p class="amt-text">Start by creating a group</p>
-                                </div> -->
-
-                                <div class="p-3 d-flex gap-4 pt-4 pb-4 ms-2">
-                                    <button type="button" class="mem-bn text-white" data-bs-toggle="modal" data-bs-target="#createGroupModal">
-                                        <i class="fas fa-plus"></i>
-                                            Create group
-                                    </button>
-                                </div>
+            <div>
+                <div class="mt-5">
+                    <div class="pt-2 ps-1">
+                        <p class="ove-txt">Overview</p>
+                    </div>
+                    <div class="mt-2 shadow round-sid bal-card" >
+                        <div class="d-flex justify-content-between align-items-center p-2 text-white px-3 pt-4  ms-2">
+                            <p class="wal-text">Save smarter, grow together</p>
+                            <div class="wal-i">
+                                <i class="fas fa-wallet text-success"></i>
                             </div>
                         </div>
-                    </div>
-                    <div class="carousel-item">
-                        <div class="mt-5">
-                            <div class="pt-2 ps-1">
-                                <p class="ove-txt">Overview</p>
-                            </div>
-                            <div class="mt-2 shadow round-sid bal-card-2" >
-                                <div class="d-flex justify-content-between align-items-center p-2 text-white px-3 pt-4  ms-2">
-                                    <p class="wal-text">Save smarter, grow together</p>
-                                    <div class="wal-i">
-                                        <i class="fas fa-wallet text-success"></i>
-                                    </div>
-                                </div>
 
-                                <!-- <div class="d-flex align-items-center p-2 text-white px-3 pt-3 ms-2">
-                                    <p class="amt-text">Start by creating a group</p>
-                                </div> -->
-
-                                <div class="p-3 d-flex gap-4 pt-4 pb-4 ms-2">
-                                    <button type="button" class="mem-bn text-white" data-bs-toggle="modal" data-bs-target="#createGroupModal">
-                                        <i class="fas fa-plus"></i>
-                                            Create group
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="carousel-item">
-                        <div class="mt-5">
-                            <div class="pt-2 ps-1">
-                                <p class="ove-txt">Overview</p>
-                            </div>
-                            <div class="mt-2 shadow round-sid bal-card-3" >
-                                <div class="d-flex justify-content-between align-items-center p-2 text-white px-3 pt-4  ms-2">
-                                    <p class="wal-text">Save smarter, grow together</p>
-                                    <div class="wal-i">
-                                        <i class="fas fa-wallet text-success"></i>
-                                    </div>
-                                </div>
-
-                                <!-- <div class="d-flex align-items-center p-2 text-white px-3 pt-3 ms-2">
-                                    <p class="amt-text">Start by creating a group</p>
-                                </div> -->
-
-                                <div class="p-3 d-flex gap-4 pt-4 pb-4 ms-2">
-                                    <button type="button" class="mem-bn text-white" data-bs-toggle="modal" data-bs-target="#createGroupModal">
-                                        <i class="fas fa-plus"></i>
-                                            Create group
-                                    </button>
-                                </div>
-                            </div>
+                        <div class="p-3 d-flex gap-4 pt-4 pb-4 ms-2">
+                            <button type="button" class="mem-bn text-white" data-bs-toggle="modal" data-bs-target="#createGroupModal">
+                                <i class="fas fa-plus"></i>
+                                    Create group
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -226,7 +161,7 @@
     <div class="modal fade " id="createGroupModal" tabindex="-1" aria-labelledby="createGroupModalLabel" aria-hidden="true" >
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-            
+
             <form action="{{ route('createGroup') }}"   method="POST" id="group-create">
                 @csrf
 
@@ -244,6 +179,20 @@
                     <div class="mb-3">
                         <label for="group-name" class="form-label">Group Name</label>
                         <input type="text" name="group_name" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="duration" class="form-label">Contribution Duration:</label>
+                        <input  type="number" name="duration" id="duration" required class="form-control" placeholder="Enter duration">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="duration_unit">Select Unit:</label>
+                        <select class="durationtab" name="duration_unit" id="duration_unit" required>
+                            <option value="days">Days</option>
+                            <option value="weeks">Weeks</option>
+                            <option value="months">Months</option>
+                        </select>
                     </div>
                 </div>
                 <div class="modal-footer">

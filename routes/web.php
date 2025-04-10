@@ -40,7 +40,7 @@ Route::middleware(['auth'])->group(function () {
 
     //route to add members to a group
     Route::post('group/addmembers', [AddmembersController::class, 'addMember'])->name('addMember');
- 
+
 });
 
 

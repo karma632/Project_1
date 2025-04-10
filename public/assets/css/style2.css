@@ -43,6 +43,7 @@
     color: white;
     background-color: red;
 }
+
 .search-btn{
     border: 2px solid #F5F5F5;
     border-radius: 20px;
@@ -84,7 +85,7 @@
 
 .group-box{
     border-radius: 18px;
-    padding-bottom: 2rem;   
+    padding-bottom: 2rem;
 }
 
 
@@ -114,15 +115,21 @@
 }
 
 .group-btn0{
-    border: 1px solid red;
-    color: white;
-    background-color: red;
+    border: 1px solid rgb(245, 82, 82);
+    /* color: white; */
+    background-color:transparent;
+    color:white;
     border-radius: 23px;
     padding: 7px 11px;
 }
 
+.group-btn0:hover {
+    background-color: rgb(245, 82, 82);
+    color: white;
+}
+
 .members-card{
-    background-color:#7AC231;
+    background: linear-gradient(to right, #03D17A,#7AC231 );
     color: white;
     padding: 10px;
     border-radius: 11px;
@@ -132,8 +139,10 @@
     font-size: 20px;
 }
 
+.bal-main{
+    border: 1px solid #7AC231;
+}
 
-  
 
 /* Extra small devices (phones, 600px and down) */
 @media only screen and (max-width: 600px) {
@@ -159,6 +168,7 @@
     .not-top{
         /* margin-top: 10px !important; */
     }
+
 }
 
 @media only screen and (max-width: 999px) {

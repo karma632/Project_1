@@ -20,7 +20,7 @@
             </div>
         @endif
 
-        
+
 
         @if ($groups->isEmpty())
             <div class="alert alert-warning p-3">
@@ -31,7 +31,21 @@
                 <div class="row mb-4">
                     <!-- Group Wallet -->
                     <div class="col-lg-6">
-                        <div class="mt-3 pb-3 shadow round-sid text-center">
+                        <div class="d-flex justify-content-between align-items-center ">
+                            <p style="font-weight: 400">Group</p>
+
+                            <p>Duration:
+                                @if ($group->duration_days % 30 == 0)
+                                    {{ $group->duration_days / 30 }} months
+                                @elseif ($group->duration_days % 7 == 0)
+                                    {{ $group->duration_days / 7 }} weeks
+                                @else
+                                    {{ $group->duration_days }} days
+                                @endif
+                            </p>
+                        </div>
+
+                        <div class="mt-3 pb-3 shadow round-sid text-center bal-main">
                             <div class="p-3">
                                 <p>{{ $group->group_name }}</p>
                                 <div class="d-flex justify-content-center gap-3 align-items-center">
@@ -66,10 +80,12 @@
                                         <h2 class="pt-1">{{ $member->user->name ?? 'Unknown' }}</h2>
                                     </div>
                                     <div class="d-flex gap-4">
-                                        <p class="mb-0 pt-2" style="color: greenyellow;">+ ₦0.00</p>
-                                        <button class="d-flex gap-2 group-btn0">
-                                            <i class="fas fa-minus pt-1"></i>
-                                        </button>
+                                        <p class="mb-0 pt-2" style="color: white;">{{ $member->role}} </p>
+                                        @if(auth()->user() && auth()->user()->id === $group->admin_id)
+                                            <button class="d-flex gap-2 group-btn0">
+                                                <i class="fas fa-minus pt-1"></i>
+                                            </button>
+                                        @endif
                                     </div>
                                 </div>
                             @endforeach
