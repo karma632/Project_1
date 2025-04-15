@@ -163,7 +163,7 @@ input{
 }
 
 .ref-box{
-    background: linear-gradient(to right, #03D17A,#7AC231 );
+    background: linear-gradient(to left, #7AC231, #03D17A );
 }
 
 .re-text{

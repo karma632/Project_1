@@ -41,12 +41,12 @@ class GroupController extends Controller
 
         if($hasGroup) {
             session()->flash('danger', 'You can only create one group');
-            return view('osusu-pages.dashboard');
+            return redirect()->route('show.dash');
         }
 
         if($belongstoGroup) {
             session()->flash('danger', 'You already belong to a group' );
-            return view('osusu-pages.dashboard');
+            return redirect()->route('show.dash');
         }
         // Check if the group name already exists in the database
         $groupExists = false;

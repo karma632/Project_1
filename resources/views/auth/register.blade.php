@@ -9,63 +9,79 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" integrity="sha512-jnSuA4Ss2PkkikSOLtYs8BlYIeeIK1h99ty4YfvRPAlzr377vr3CXDb7sb7eEEBYjDtcYj+AjBH3FLv5uSJuXg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
-    <div style="display: flex; justify-content: center; margin-top: 5rem; text-align: center;" class="container">
-        <div class="p-1">
-            <div class="pb-2">
-                <h4 class=""><span class="first-txt">Registration Form</span></h4>
-            </div>
-            <div>
-                <h5 style="font-size: 16px;">Please fill out this form with the required information</h5>
-            </div>
-        </div>
-    </div>
+    <div class="container py-5">
+        <div class="row align-items-center justify-content-center">
 
-    <div class="d-flex justify-content-center">
-        <form action="{{route('register')}}" method="POST">
-            @csrf {{-- CSRF Token to prevent "Page Expired" error --}}
+          <!-- Form on the Left -->
+          <div class="col-lg-5 col-md-8 mb-4 mb-lg-0">
+            <div class="logform2 shadow p-4">
+              <form action="{{route('register')}}" method="POST" class="pt-3 text-muted">
+                @csrf {{-- CSRF Token to prevent "Page Expired" error --}}
 
             {{-- validation errors --}}
-            @if ($errors->any())
-                <ul class="alert alert-danger p-3">
-                    @foreach ($errors->all() as $error )
-                        <p class="mb-0 text-danger">{{ $error}}</p>
-                    @endforeach
-                </ul>
-            @endif
+                @if ($errors->any())
+                    <ul class="alert alert-danger p-3">
+                        @foreach ($errors->all() as $error )
+                            <p class="mb-0 text-danger">{{ $error}}</p>
+                        @endforeach
+                    </ul>
+                @endif
 
-            <div class="mb-3 ">
-                <label for="name" class="form-label">Name</label>
-                <input type="text" name="name" class="form-control" id="exampleInputEmail1" placeholder="Enter your Fullname" required value="{{ old('name')}}">
-            </div>
+              <div class="uptxt">
+                  <h1 class="fw-bold fs-4 text-center pb-4">Start your Contribution journey</h1>
+              </div>
 
-            <div class="mb-3 ">
-                <label for="email" class="form-label">Email Address</label>
-                <input type="email" name="email" class="form-control"  placeholder="Enter a valid email address" required value="{{ old('email')}}">
-            </div>
+              <div class="form-floating mb-3">
+                  <input type="text"  id="floatingText" name="name" class="form-control" placeholder="Fullname" required value="{{ old('name')}}" />
+                  <label for="floatingInput">Full Name</label>
+              </div>
+              <div class="form-floating mb-3">
+                  <input type="email"  id="floatingInput" name="email" class="form-control"  placeholder="Email address" required value="{{ old('email')}}" />
+                  <label for="floatingInput">Email address</label>
+              </div>
+              <div class="form-floating mb-3">
+                  <input type="password" id="floatingPassword" name="password" class="form-control"  placeholder="Password" required />
+                  <label for="floatingPassword">Password</label>
+              </div>
+              <div class="form-floating mb-3">
+                  <input type="password" class="form-control" id="floatingPassword" placeholder="Confirm Password" name="password_confirmation" class="form-control" required />
+                  <label for="floatingPassword">Confirm Password</label>
+              </div>
 
-            <div class="mb-3 col-12">
-                <label for="password" class="form-label">Password</label>
-                <input type="password" name="password" class="form-control"  placeholder="Enter your password" required>
-            </div>
 
-            <div class="mb-3 col-12">
-                <label for="password_confirm" class="form-label">Confirm Password</label>
-                <input type="password" name="password_confirmation" class="form-control"  placeholder="Enter to confirm password" required>
-            </div>
 
-            {{-- register button --}}
-            <div class="mt-4 d-flex justify-content-center">
-                <div class="con-btn forgot text-center">
-                    <button type="submit" class="btn text-white"  style="padding-left: 4rem; padding-right: 4rem;">
-                        Register
-                    </button>
+
+                <div class="d-flex justify-content-between align-items-center mb-3 riri">
+                  <a href="{{route ('show.login')}}"><small>Got an account<span class=""> Sign in</span></small></a>
+                  <button type="submit" class="signbtn">Sign Up</button>
                 </div>
+              </form>
             </div>
 
-            <div class="linn mt-4" >
-                Already have an account?<a href="{{route ('show.login')}}"> Login here!</a>
+            <div class="d-flex justify-content-between align-items-center mt-4 flex-wrap text-center text-md-start">
+              <p class="mb-2 mb-md-0">Trouble signing up? <a href="#" class="">Chat with us</a></p>
+              <p class="mb-0">
+                <a href="#" class="text-muted">Privacy</a> |
+                <a href="#" class="text-muted">Terms</a>
+              </p>
             </div>
-        </form>
+          </div>
+
+          <!-- Text on the Right -->
+          <div class="col-lg-6 ms-4 d-none d-lg-block">
+              <div class="text-end regtxt">
+                  <h1 class="fw-bold">Powering progress, together.</h1>
+                  <h2 class="fs-6 text-muted mt-3">
+                    This platform makes it so easy to contribute to causes that matter.<br />
+                    It's transparent, secure, and built for impact.
+                  </h2>
+              </div>
+              <!-- <div class="text-end icimg">
+                  <img src="./assets/images/osusu-reg.avif" alt="">
+              </div> -->
+          </div>
+
+        </div>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.min.js" integrity="sha512-ykZ1QQr0Jy/4ZkvKuqWn4iF3lqPZyij9iRv6sGqLRdTPkY69YX6+7wvVGmsdBbiIfN/8OdsI7HABjvEok6ZopQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>

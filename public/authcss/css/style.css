@@ -1,10 +1,25 @@
-.linn a{
-    text-decoration: none;
-    color: green;
+
+a{
+    text-decoration: none !important;
+    color: #7AC231 !important;
+
 }
 
-.forgot a {
-    text-decoration: none;
+.riri small{
+    color: #000 !important;
+}
+
+.riri span{
+    color: #7AC231 !important;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 input:focus{
@@ -18,85 +33,47 @@ input {
     box-shadow: none !important;
 }
 
-.login-part{
-    display: flex;
-    justify-content: center;
-}
-
-.first-txt{
+.sidtxt h1{
     color: #7AC231;
-    font-size: 30px;
 }
 
-.login-btn{
-    width: 250px;
-    height: 40px;
-    background: #7AC231;
-    border: none;
+.nrn{
+    color: #7AC231;
+}
+
+.signbtn{
+    background: white;
+    padding: 8px;
     border-radius: 10px;
+    border: 1px solid #7AC231;
+    color: #7AC231;
+}
+
+.uptxt{
+    color: #7AC231;
+}
+
+.signbtn:hover{
+    background: #7AC231;
     color: white;
-    margin-top: 14px;
+    transition: 0.5s;
 }
 
-.social-icons{
-    border: 1px solid #7AC231;
-    width: 100px;
-    height: 35px;
-    text-align: center;
-    border-radius: 5px;
-    padding: 3px;
-    background-color: white;
-}
-.social-icons:hover{
-    background-color: #dbdfea;
-    border: 1px solid #7AC231;
-    transition: 0.5s
+.logform{
+    border-radius: 20px;
 }
 
-.reg-box{
-    position: relative;
-}
-
-.reg-circle{
-    background-color: #7AC231;
-    border: solid 1px;
-    padding: 8px 22px 1px;
-    border-radius: 28px;
-
-}
-
-
-.reg-circle1{
-    padding: 8px 22px 1px;
-    border-radius: 28px;
-    border: solid 1px;
+.logform2{
     background: white;
+
+    border-radius: 20px !important;
 }
 
-
-.reg-circle2{
-    padding: 8px 22px 1px;
-    border-radius: 28px;
-    border: solid 1px;
-    background: white;
+.icimg img{
+    width: 350px !important;
+    opacity: 19%;
 }
 
-.con-btn{
-    background: #7AC231;
-    border-radius: 10px;
-}
-
-::placeholder{
-    font-size: small;
-}
-
-
-@media (min-width: 768px) {
-   input{
-    width: 432px !important;
-   }
-   .pass-in{
-       width: 350px !important;
-   }
-
+.regtxt{
+    color: #7AC231 !important;
 }
