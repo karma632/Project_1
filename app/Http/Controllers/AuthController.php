@@ -37,7 +37,7 @@ class AuthController extends Controller
         //used login because we are not verifying the info to login
         Auth::login($user);
 
-        session()->flash('success', 'Registration successful! You can now log in.');
+        session()->flash('success', 'Registration successful!');
 
         return redirect()->route('show.login');
     }

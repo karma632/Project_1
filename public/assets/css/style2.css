@@ -115,12 +115,13 @@
 }
 
 .group-btn0{
-    border: 1px solid rgb(245, 82, 82);
+    border: 2px solid red;
     /* color: white; */
     background-color:transparent;
     color:white;
     border-radius: 23px;
     padding: 7px 11px;
+    height: 42px;
 }
 
 .group-btn0:hover {
@@ -129,7 +130,7 @@
 }
 
 .members-card{
-    background: linear-gradient(to right, #03D17A,#7AC231 );
+    background:#03D17A;
     color: white;
     padding: 10px;
     border-radius: 11px;

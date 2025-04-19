@@ -4,6 +4,7 @@ use App\Http\Controllers\AddmembersController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GroupController;
+use App\Http\Controllers\InvitationController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -40,6 +41,18 @@ Route::middleware(['auth'])->group(function () {
 
     //route to add members to a group
     Route::post('group/addmembers', [AddmembersController::class, 'addMember'])->name('addMember');
+
+    //route to remove members from a group
+    Route::post('group/removemembers', [AddmembersController::class, 'removeMember'])->name('removeMember');
+
+    //to show the notifciations page
+    Route::get('/invitations', [InvitationController::class, 'index'])->name('invitations.index');
+
+    //route to carry out the invitation acceptance request
+    Route::post('group/acceptinvitations', [InvitationController::class, 'accept'])->name('accept.invite');
+
+    //route to carry out the invitation decline request
+    Route::post('group/declineinvitations', [InvitationController::class, 'decline'])->name('decline.invite');
 
 });
 

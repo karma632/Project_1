@@ -14,7 +14,7 @@ class DashboardController extends Controller
         $dashboardWallet = DashboardWallet::where('user_id', auth()->id())->first();
 
         return view('osusu-pages.dashboard', [
-            'dashboardWallet' => $dashboardWallet
+            'dashboardWallet' => $dashboardWallet,
         ]);
     }
 

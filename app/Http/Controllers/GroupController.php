@@ -69,7 +69,7 @@ class GroupController extends Controller
         GroupMember::create([
             'group_id' => $group->id,
             'user_id' => $user->id,
-            'role' => 'admin',
+            'role' => 'Admin',
         ]);
 
         // Create the shared wallet
@@ -84,18 +84,18 @@ class GroupController extends Controller
 
     public function showGroup()
     {
-        $userId = Auth::id();
+    $userId = Auth::id();
 
-        // Fetch groups where the user is the creator OR a member
-        $groups = Group::where('created_by', $userId)
-            ->orWhereHas('members', function ($query) use ($userId) {
-                $query->where('user_id', $userId);
-            })
-            ->with(['members.user', 'wallet' ]) // Eager load members and their user details, plus wallet
-            ->get();
+    // Fetch groups where the user is an active member (including creator)
+    $groups = Group::whereHas('members', function ($query) use ($userId) {
+            $query->where('user_id', $userId);
+        })
+        ->with(['members.user', 'wallet']) // Eager load members and their user details, plus wallet
+        ->get();
 
-        return view('osusu-pages.group', compact('groups'));
+    return view('osusu-pages.group', compact('groups'));
     }
+    
 }
 
 
