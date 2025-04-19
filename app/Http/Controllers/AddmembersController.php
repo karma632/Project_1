@@ -50,28 +50,46 @@ class AddmembersController extends Controller
     // Check if the user is already a member of this specific group
     $existingMember = GroupMember::where('group_id', $groupId)->where('user_id', $user->id)->exists();
 
+    // Check if user is already in any group
     if ($anyGroupMember) {
         if ($existingMember) {
             return redirect()->back()->with('error', 'User is already a member of this group.');
         }
         return redirect()->back()->with('error', 'User is already a member of a group.');
-    }else {
-        // after all has been check it sends the member the invitation
-        GroupInvitation::create([
-            'group_id' => $groupId,
-            'user_id' => $user->id,
-            'status' => 'pending'
-        ]);
     }
 
-    return redirect()->back()->with('status', 'Invitation sent!');
+    // Count how many users are currently in the group
+    $memberCount = GroupMember::where('group_id', $groupId)->count();
+
+    if ($memberCount >=4 ) {
+        return redirect()->back()->with('error', 'You can only have 5 members in a group.');
+    }
+
+    // Send the invitation
+    GroupInvitation::create([
+        'group_id' => $groupId,
+        'user_id' => $user->id,
+        'status' => 'pending'
+    ]);
+
+    return redirect()->back()->with('status', 'Invitation sent successfully!');
+
+
 }
 
     public function removeMember(Request $request)
     {
+        
+    }
+
+    public function leaveGroup(Request $request)
+    {
 
     }
 
+    public function closeGroup(Request $request)
+    {
 
+    }
 
 }

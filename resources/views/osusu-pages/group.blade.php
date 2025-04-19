@@ -35,6 +35,7 @@
                         <div class="col-lg-6">
                             <div class="d-flex justify-content-between align-items-center ">
                                 <p style="font-weight: 400">Group</p>
+
                                 <p>Duration:
                                     @if ($group->duration_days % 30 == 0)
                                         {{ $group->duration_days / 30 }} months
@@ -46,8 +47,13 @@
                                 </p>
                             </div>
                             <div class="mt-3 pb-3 shadow round-sid text-center bal-main">
-                                <div class="p-3">
+                                <div class="p-3 position-relative">
                                     <p>{{ $group->group_name }}</p>
+
+                                    @if(auth()->user() && auth()->user()->id === $group->admin_id)
+                                        <div><button class="closegroup fas fa-door-open"></button></div>
+                                    @endif
+
                                     <div class="d-flex justify-content-center gap-3 align-items-center">
                                         <h1 class="t-baln">₦{{ number_format($group->wallet->balance, 2) }}</h1>
                                     </div>
@@ -58,10 +64,13 @@
                                     <i class="fas fa-arrow-up pt-1"></i>
                                     <p class="mb-0">Pay in</p>
                                 </button>
-                                <button class="d-flex gap-2 group-btn" data-bs-toggle="modal" data-bs-target="#addMembersModal_{{ $group->id }}">
-                                    <i class="fas fa-plus pt-1"></i>
-                                    <p class="mb-0">Add members</p>
-                                </button>
+                                {{-- if the logged in user is not an admin this button will not show --}}
+                                @if(auth()->user() && auth()->user()->id === $group->admin_id)
+                                    <button class="d-flex gap-2 group-btn" data-bs-toggle="modal" data-bs-target="#addMembersModal_{{ $group->id }}">
+                                        <i class="fas fa-plus pt-1"></i>
+                                        <p class="mb-0">Add members</p>
+                                    </button>
+                                @endif
                                 <button class="d-flex gap-2 group-btn3">
                                     <i class="fas fa-arrow-down pt-1"></i>
                                     <p class="mb-0">Pay out</p>
@@ -79,15 +88,27 @@
                                             <h2 class="pt-1">{{ $member->user->name ?? 'Unknown' }}</h2>
                                         </div>
                                         <div class="d-flex gap-4">
-                                            <p class="mb-0 pt-2" style="color: white;">{{ $member->role}} </p>
-                                            @if(auth()->user() && auth()->user()->id === $group->admin_id)
-                                                <button class="d-flex gap-2 group-btn0" data-bs-toggle="modal" data-bs-target="#RemovememberModal_{{ $member->id }}">
-                                                    <i class="fas fa-minus pt-1"></i>
-                                                </button>
+                                            <p class="mb-0 pt-2" style="color: white;">{{ $member->role }} </p>
+
+                                            {{-- if the logged in user is not an admin this button will not show --}}
+                                            @if(auth()->check())
+                                                {{-- Case 1: User is the admin and this is not the admin's own card --}}
+                                                @if(auth()->user()->id === $group->admin_id && $member->user->id !== auth()->user()->id)
+                                                    <button class="d-flex gap-2 group-btn0" data-bs-toggle="modal" data-bs-target="#RemovememberModal_{{ $member->id }}">
+                                                        <i class="fas fa-minus pt-1"></i>
+                                                    </button>
+
+                                                {{-- Case 2: User is not the admin and this is their own member card --}}
+                                                @elseif(auth()->user()->id !== $group->admin_id && $member->user->id === auth()->user()->id)
+                                                    <button class="d-flex gap-2 group-btn0" data-bs-toggle="modal" data-bs-target="#RemovememberModal_{{ $member->id }}">
+                                                        <i class="fas fa-minus pt-1"></i>
+                                                    </button>
+                                                @endif
                                             @endif
                                         </div>
                                     </div>
                                 @endforeach
+
                             @endif
                         </div>
                     </div>
@@ -121,15 +142,38 @@
                         <div class="modal fade" id="RemovememberModal_{{ $member->id }}" tabindex="-1" aria-labelledby="RemovememberModalLabel" aria-hidden="true">
                             <div class="modal-dialog modal-dialog-centered">
                                 <div class="modal-content">
+
+
+                                    {{-- to Confirm if the logged in user wants to leave the group --}}
+                                    @if(auth()->user()->id !== $group->admin_id && $member->user->id === auth()->user()->id)
                                         <div class="modal-header">
-                                            <h5 class="modal-title" id="RemovememberModalLabel">Confirm To Remove Member</h5>
+                                            <h5 class="modal-title" id="RemovememberModalLabel">Confirm to leave group</h5>
                                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                         </div>
 
                                         <div class="modal-body">
-                                            Are you sure you want to remove <span class="fw-bold text-danger">{{ $member->user->name ?? 'Unknown' }} ?</span>
+                                            Are you sure you want to leave <span class="fw-bold text-danger">{{ $group->group_name }} ?</span>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                            <form action="{{route('removeMember')}}" method="POST">
+                                                @csrf
+                                                <input type="hidden" name="group_id" value="{{ $group->id }}">
+                                                <input type="hidden" name="user_id" value="{{ $member->user->id }}">
+                                                <button type="submit" class="btn btn-danger">Leave</button>
+                                            </form>
                                         </div>
 
+                                    @else
+
+                                    {{-- to Confirm if the logged in user(the admin) wants to remove a member from the group --}}
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="RemovememberModalLabel">Confirm To Remove Member</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            Are you sure you want to remove <span class="fw-bold text-danger">{{ $member->user->name ?? 'Unknown' }} ?</span>
+                                        </div>
                                         <div class="modal-footer">
                                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                                             <form action="{{route('removeMember')}}" method="POST">
@@ -139,6 +183,9 @@
                                                 <button type="submit" class="btn btn-danger">Remove</button>
                                             </form>
                                         </div>
+
+                                    @endif
+
                                 </div>
                             </div>
                         </div>

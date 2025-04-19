@@ -33,15 +33,15 @@
     padding-top: 20px;
 }
 .logout-btn{
-    border: 1px solid red;
+    border: 1px solid #ea3232;
     border-radius: 10px;
     padding: 10px 20px;
-    color: red;
+    color: #ea3232;
     background-color: white;
 }
 .logout-btn:hover {
     color: white;
-    background-color: red;
+    background-color: #ea3232;
 }
 
 .search-btn{
@@ -103,19 +103,19 @@
 }
 
 .group-btn3{
-    border: 1px solid red;
+    border: 1px solid #ea3232;
     border-radius: 10px;
     padding: 10px 20px;
-    color: red;
+    color: #ea3232;
     background-color: white;
 }
 .group-btn3:hover {
     color: white;
-    background-color: red;
+    background-color: #ea3232;
 }
 
 .group-btn0{
-    border: 2px solid red;
+    border: 2px solid #ea3232;
     /* color: white; */
     background-color:transparent;
     color:white;

@@ -281,6 +281,22 @@ input{
     outline: none;
 }
 
+.closegroup{
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    border-radius: 11px;
+    background: white;
+    border: 2px solid #ea3232;
+    align-items: center;
+    padding: 5px 11px 9px 11px;
+    color: #ea3232;
+}
+
+.closegroup:hover{
+    background: #ea3232;
+    color: white;
+}
 
 @media (min-width: 992px) {
     .cont-top{

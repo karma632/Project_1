@@ -29,6 +29,14 @@ class InvitationController extends Controller
             return redirect()->back()->with('error', 'Invitation already responded to.');
         }
 
+         // Count current members in the group
+        $memberCount = GroupMember::where('group_id', $invitation->group_id)->count();
+
+        // Check if limit has been reached
+        if ($memberCount >= 4) {
+            return redirect()->route('invitations.index')->with('error', 'This group is already full. You cannot join.');
+        }
+
         // Add to group
         GroupMember::create([
             'group_id' => $invitation->group_id,
