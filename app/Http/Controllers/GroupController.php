@@ -64,6 +64,7 @@ class GroupController extends Controller
             'created_by' => $user->id,
             'admin_id' => $user->id, // Assign the current user as the admin
             'duration_days' => $duration, // Store duration in days
+            'start_date' => now(),
         ]);
 
         // Add the creator as an admin

@@ -70,8 +70,8 @@
                                         <i class="fas fa-plus pt-1"></i>
                                         <p class="mb-0">Add members</p>
                                     </button>
-                                @endif
-                                <button class="d-flex gap-2 group-btn3">
+                                @endif  
+                                <button class="d-flex gap-2 group-btn3" data-bs-toggle="modal" data-bs-target="#payOutModal_{{ $group->id }}">
                                     <i class="fas fa-arrow-down pt-1"></i>
                                     <p class="mb-0">Pay out</p>
                                 </button>
@@ -265,7 +265,7 @@
                     @endforeach
 
                     <!-- Pay In Modal -->
-                    <div class="modal fade" id="payinModal_{{ $group->id }}" tabindex="-1" aria-labelledby="addMembersModalLabel_{{ $group->id }}" aria-hidden="true">
+                    <div class="modal fade" id="payinModal_{{ $group->id }}" tabindex="-1" aria-labelledby="payinModalLabel_{{ $group->id }}" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered">
                             <div class="modal-content">
                                 <form action="{{ route('pay.in', $group->id) }}" method="POST">
@@ -285,6 +285,33 @@
                                     <div class="modal-footer">
                                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                                         <button type="submit" class="btn btn-success">Pay in</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pay Out Modal -->
+                    <div class="modal fade" id="payOutModal_{{ $group->id }}" tabindex="-1" aria-labelledby="payOutModalLabel_{{ $group->id }}" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <form action="{{ route('pay.out', $group->id) }}" method="POST">
+                                    @csrf
+                                    <input type="hidden" name="group_id" value="{{ $group->id }}">
+                                    <input type="hidden" name="user_id" value="{{ auth()->id() }} ">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="payOutModalLabel_{{ $group->id }}">Withdraw from {{ $group->group_name }}</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="mb-3">
+                                            <label for="user_email" class="form-label">Amount</label>
+                                            <input type="number" name="amount" placeholder="Enter amount" id="amount" required class="form-control" min="1">
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                        <button type="submit" class="btn btn-success">Pay out</button>
                                     </div>
                                 </form>
                             </div>

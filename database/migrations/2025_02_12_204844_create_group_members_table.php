@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('role')->default('member'); // Role within the group (e.g., 'member', 'admin')
             $table->boolean('has_contributed')->default(false);
             $table->boolean('has_withdrawn')->default(false);
+            $table->date('withdrawn_at')->nullable();
             $table->timestamps(); // Created at and updated at timestamps
         });
     }

@@ -27,11 +27,6 @@ class Group extends Model
         return $this->hasOne(GroupWallet::class);
     }
 
-    public function users()
-    {
-        return $this->belongsToMany(User::class, 'group_members')->withPivot('has_contributed', 'has_withdrawn')->withTimestamps();
-    }
-
     public function transactions()
     {
         return $this->hasMany(Transactions::class);

@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('transactions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->nullable()->constrained();
-            $table->foreignId('group_id')->nullable()->constrained();
+            $table->foreignId('user_id')->nullable()->constrained()->onDelete('cascade');;
+            $table->foreignId('group_id')->nullable()->constrained()->onDelete('cascade');;
             $table->enum('type', ['pay_in', 'pay_out']);
             $table->decimal('amount', 10, 2);
             $table->string('description')->nullable();
