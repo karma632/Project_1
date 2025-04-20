@@ -46,6 +46,10 @@ Route::middleware(['auth'])->group(function () {
     //route to remove members from a group
     Route::post('group/removemembers', [AddmembersController::class, 'removeMember'])->name('removeMember');
 
+    Route::post('group/leave', [AddmembersController::class, 'leaveGroup'])->name('leave.group');
+
+    Route::post('group/closegroup', [GroupController::class, 'CloseGroup'])->name('close.group');
+
     //to show the notifciations page
     Route::get('/invitations', [InvitationController::class, 'index'])->name('invitations.index');
 
@@ -55,10 +59,13 @@ Route::middleware(['auth'])->group(function () {
     //route to carry out the invitation decline request
     Route::post('group/declineinvitations', [InvitationController::class, 'decline'])->name('decline.invite');
 
+    //route to carryout payin
     Route::post('group/payin', [PaymentController::class, 'payIn'])->name('pay.in');
 
+    //route to carryout payout
     Route::post('group/payout', [PaymentController::class, 'payOut'])->name('pay.out');
 
+    //route to show the transactions
     Route::get('group/transactions', [PaymentController::class, 'showTransactions'])->name('show.transactions');
 });
 

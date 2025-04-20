@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Auth;
 
 class GroupController extends Controller
 {
+    // This function is used to create a group
     public function createGroup(Request $request)
     {
        // validates the group name to make sure it's not duplicated
@@ -84,6 +85,7 @@ class GroupController extends Controller
         return redirect()->route('show.group')->with('status', 'Group created successfully.');
     }
 
+    // This function is used to show the group page
     public function showGroup(){
     $userId = Auth::id();
 
@@ -102,6 +104,40 @@ class GroupController extends Controller
     return view('osusu-pages.group', compact('groups', 'transactions'));
     }
 
+    // This function is used to close the group (admin can close the group)
+    public function CloseGroup(Request $request)
+    {
+        $groupId = $request->input('group_id');
+
+        //Get the group
+        $group = Group::with('members')->findOrFail($groupId);
+
+        //Check if the authenticated user is the admin of the group
+        if (Auth::id() === $group->admin_id) {
+            $membersUserIds = GroupMember::where('group_id', $groupId)->pluck('user_id');
+        
+            $contributionsExist = Transactions::where('group_id', $groupId)
+                ->whereIn('user_id', $membersUserIds)
+                ->exists();
+
+            if ($contributionsExist) {
+                return back()->with('error', 'You cannot close the group. Some members have already contributed.');
+            }
+
+            //closes the group
+            $group->delete(); // or use $group->update(['status' => 'closed']);
+
+            return back()->with('status', 'Group has been closed successfully.');
+        }
+
+        //Check if there are still members in the group
+        if ($group->members()->exists()) {
+            return back()->with('error', 'You cannot close this group. Some members are still in the group.');
+        }
+       
+    }
+
+    
 }
 
 

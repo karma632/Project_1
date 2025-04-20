@@ -77,19 +77,65 @@ class AddmembersController extends Controller
 
 }
 
+    //function to remove members from a group (only the group admin can do this)
     public function removeMember(Request $request)
     {
-        
+        $groupId = $request->input('group_id');
+        $userIdToRemove = $request->input('user_id');
+        $authUserId = auth()->id();
+
+        $group = Group::findOrFail($groupId);
+        $isAdmin = $group->admin_id === $authUserId;
+
+        //Check if member has contributed
+        $hasContributed = GroupMember::where('group_id', $groupId)
+            ->where('user_id', $userIdToRemove)
+            ->where('has_contributed', true) // adjust based on your contribution logic
+            ->exists();
+
+        // If admin is removing member
+        if ($isAdmin) {
+            if ($hasContributed) {
+                return back()->with('error', 'Cannot remove member who has already contributed.');
+            }
+
+            GroupMember::where('group_id', $group->id)
+                ->where('user_id', $userIdToRemove)
+                ->delete();
+
+            return back()->with('status', 'Member removed successfully.');
+        }
     }
 
+
+    //function for a member to leave a group
     public function leaveGroup(Request $request)
     {
+        $groupId = $request->input('group_id');
+        $userIdToRemove = $request->input('user_id');
+        $authUserId = auth()->id();
 
-    }
+        $group = Group::findOrFail($groupId);
+        $isAdmin = $group->admin_id === $authUserId;
 
-    public function closeGroup(Request $request)
-    {
+        //Check if member has contributed
+        $hasContributed = GroupMember::where('group_id', $groupId)
+            ->where('user_id', $userIdToRemove)
+            ->where('has_contributed', true) // adjust based on your contribution logic
+            ->exists();
 
+        // If admin is removing member
+        if (!$isAdmin) {
+            if ($hasContributed) {
+                return back()->with('error', 'Cannot leave, You already contributed!');
+            }
+
+            GroupMember::where('group_id', $group->id)
+                ->where('user_id', $userIdToRemove)
+                ->delete();
+
+            return back()->with('status', 'You have successfully left the group.');
+        }
     }
 
 }

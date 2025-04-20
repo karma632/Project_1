@@ -51,7 +51,9 @@
                                     <p>{{ $group->group_name }}</p>
 
                                     @if(auth()->user() && auth()->user()->id === $group->admin_id)
-                                        <div><button class="closegroup fas fa-door-open"></button></div>
+                                        <div>
+                                            <button class="closegroup fas fa-door-open" data-bs-toggle="modal" data-bs-target="#closegroupModal_{{ $group->id }}"></button>
+                                        </div>
                                     @endif
 
                                     <div class="d-flex justify-content-center gap-3 align-items-center">
@@ -138,10 +140,23 @@
                                             <tbody>
                                                 @foreach ($transactions as $transaction)
                                                     <tr class="green-tb">
-                                                        <td>{{ $transaction->type }}</td>
+
+                                                        @if ($transaction->type === 'pay_in')
+                                                            <td class="text-success">{{ $transaction->type }}</td>
+                                                        @else
+                                                            <td class="text-danger">{{ $transaction->type }}</td>
+                                                        @endif
+
+
                                                         <td>{{ \Carbon\Carbon::parse($transaction->date)->format('M d, Y') }}</td>
                                                         <td>{{ $transaction->user->name }}</td>
-                                                        <td>₦{{ number_format($transaction->amount, 2) }}</td>
+
+                                                        @if ($transaction->type === 'pay_in')
+                                                            <td class="text-success">+ ₦{{ number_format($transaction->amount, 2) }}</td>
+                                                        @else
+                                                            <td class="text-danger  ">- ₦{{ number_format($transaction->amount, 2) }}</td>
+                                                        @endif
+                                                       
                                                         <td>{{ $transaction->description }}</td>
                                                     </tr>
                                                 @endforeach
@@ -178,6 +193,8 @@
                                 </nav>
 
                                 @endif
+
+                                
                             </div>
 
                         </div>
@@ -210,6 +227,7 @@
                             </div>
                         </div>
                     </div>
+
                     <!-- Remove Member Confirmation Modal -->
                     @foreach ($group->members as $member)
                         <div class="modal fade" id="RemovememberModal_{{ $member->id }}" tabindex="-1" aria-labelledby="RemovememberModalLabel" aria-hidden="true">
@@ -229,7 +247,7 @@
                                         </div>
                                         <div class="modal-footer">
                                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                                            <form action="{{route('removeMember')}}" method="POST">
+                                            <form action="{{route('leave.group')}}" method="POST">
                                                 @csrf
                                                 <input type="hidden" name="group_id" value="{{ $group->id }}">
                                                 <input type="hidden" name="user_id" value="{{ $member->user->id }}">
@@ -314,6 +332,28 @@
                                         <button type="submit" class="btn btn-success">Pay out</button>
                                     </div>
                                 </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal fade" id="closegroupModal_{{ $group->id }}" tabindex="-1" aria-labelledby="closegroupModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="closegroupModalLabel">Confirm To close group</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    Are you sure you want to close <span class="fw-bold text-danger">{{ $group->group_name ?? 'Unknown' }} ?</span>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                    <form action="{{route('close.group')}}" method="POST">
+                                        @csrf
+                                        <input type="hidden" name="group_id" value="{{ $group->id }}">
+                                        <button type="submit" class="btn btn-danger">Close</button>
+                                    </form>
+                                </div>
                             </div>
                         </div>
                     </div>

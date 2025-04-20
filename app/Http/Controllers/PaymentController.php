@@ -12,7 +12,8 @@ use App\Http\Controllers\Controller;
 
 class PaymentController extends Controller
 {
-    //
+    //function to handle payment into a group wallet
+    // This function allows a user to contribute funds to a group wallet
     public function payIn(Request $request)
     {
         $request->validate([
@@ -64,6 +65,8 @@ class PaymentController extends Controller
         return redirect()->back()->with('status', 'Contribution made successfully!');
     }
 
+    // Function to handle payout
+    // This function allows a user to withdraw funds from a group wallet
     public function payOut(Request $request)
     {
         // Validate the request data coming from the form

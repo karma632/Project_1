@@ -332,6 +332,15 @@ input{
     color: #fff;
 }
 
+.traxcard{
+    justify-content: space-between;
+    border-radius: 20px;
+    background: white;
+    padding: 8px 15px 8px;
+    align-items: center;
+    border: px solid #7AC231;
+}
+
 @media (min-width: 992px) {
     .cont-top{
         margin-top: 8rem;
