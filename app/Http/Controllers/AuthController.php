@@ -54,11 +54,14 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         // Create the Dashboard wallet after login
-        $user = Auth::user(); // Get the logged-in user
-        DashboardWallet::firstOrCreate(
+        $user = Auth::user();
+        // Get the logged-in user
+        $dashwallet = DashboardWallet::firstOrCreate(
             ['user_id' => $user->id],
             ['balance' => 100000.00] // Default balance
         );
+
+        \Log::info('Wallet Balance:', ['balance' => $dashwallet->balance]);
 
         return redirect()->route('show.dash');
     }

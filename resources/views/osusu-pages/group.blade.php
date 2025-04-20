@@ -60,7 +60,7 @@
                                 </div>
                             </div>
                             <div class="pt-5 d-flex justify-content-evenly">
-                                <button class="d-flex gap-2 group-btn">
+                                <button class="d-flex gap-2 group-btn" data-bs-toggle="modal" data-bs-target="#payinModal_{{ $group->id }}">
                                     <i class="fas fa-arrow-up pt-1"></i>
                                     <p class="mb-0">Pay in</p>
                                 </button>
@@ -108,10 +108,83 @@
                                         </div>
                                     </div>
                                 @endforeach
-
                             @endif
                         </div>
-                    </div>
+
+                        <!-- Invoice Table -->
+                        <div class="container down-main">
+                            <div class="mt-5 mb-3 inv-card shadow">
+                                <div class="px-1 d-flex justify-content-between align-items-center">
+                                    <div class="pt-3 inv-text">
+                                        <p>Transactions</p>
+                                    </div>
+                                </div>
+
+                                <!-- Table of transactions -->
+                                <div class="table-responsive px-2">
+                                    @if ($transactions->isEmpty())
+                                        <p class="text-center" style="padding: 4rem;">No transactions found.</p>
+                                    @else
+                                        <table class="table table-border t-main">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th scope="col">Type</th>
+                                                    <th scope="col">Date</th>
+                                                    <th scope="col">Recipient</th>
+                                                    <th scope="col">Amount</th>
+                                                    <th scope="col">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach ($transactions as $transaction)
+                                                    <tr class="green-tb">
+                                                        <td>{{ $transaction->type }}</td>
+                                                        <td>{{ \Carbon\Carbon::parse($transaction->date)->format('M d, Y') }}</td>
+                                                        <td>{{ $transaction->user->name }}</td>
+                                                        <td>₦{{ number_format($transaction->amount, 2) }}</td>
+                                                        <td>{{ $transaction->description }}</td>
+                                                    </tr>
+                                                @endforeach
+                                            </tbody>
+                                        </table>
+                                    @endif
+                                </div>
+
+                                <!-- Pagination -->
+                                @if($transactions->isNotEmpty())
+                                <nav aria-label="Page navigation example">
+                                    <ul class="pagination justify-content-end">
+                                        <!-- Previous Page Link -->
+                                        <li class="page-item {{ $transactions->onFirstPage() ? 'disabled' : '' }}">
+                                            <a class="page-link" href="{{ $transactions->previousPageUrl() }}" aria-label="Previous">
+                                                <span aria-hidden="true">&laquo;</span>
+                                            </a>
+                                        </li>
+
+                                        <!-- Page Number Links -->
+                                        @foreach ($transactions->getUrlRange(1, $transactions->lastPage()) as $page => $url)
+                                            <li class="page-item {{ $transactions->currentPage() == $page ? 'active' : '' }}">
+                                                <a class="page-link" href="{{ $url }}">{{ $page }}</a>
+                                            </li>
+                                        @endforeach
+
+                                        <!-- Next Page Link -->
+                                        <li class="page-item {{ $transactions->hasMorePages() ? '' : 'disabled' }}">
+                                            <a class="page-link" href="{{ $transactions->nextPageUrl() }}" aria-label="Next">
+                                                <span aria-hidden="true">&raquo;</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </nav>
+
+                                @endif
+                            </div>
+
+                        </div>
+
+
+
+
                     <!-- Add Members Modal -->
                     <div class="modal fade" id="addMembersModal_{{ $group->id }}" tabindex="-1" aria-labelledby="addMembersModalLabel_{{ $group->id }}" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered">
@@ -190,6 +263,33 @@
                             </div>
                         </div>
                     @endforeach
+
+                    <!-- Pay In Modal -->
+                    <div class="modal fade" id="payinModal_{{ $group->id }}" tabindex="-1" aria-labelledby="addMembersModalLabel_{{ $group->id }}" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <form action="{{ route('pay.in', $group->id) }}" method="POST">
+                                    @csrf
+                                    <input type="hidden" name="group_id" value="{{ $group->id }}">
+                                    <input type="hidden" name="user_id" value="{{ auth()->id() }} ">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="payinModalLabel_{{ $group->id }}">Contribute to {{ $group->group_name }}</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="mb-3">
+                                            <label for="user_email" class="form-label">Amount</label>
+                                            <input type="number" name="amount" placeholder="Enter amount" id="amount" required class="form-control" min="1">
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                        <button type="submit" class="btn btn-success">Pay in</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
                 @endif
             @endforeach
         @endif

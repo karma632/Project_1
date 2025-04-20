@@ -52,11 +52,11 @@
         </div>
         <div class="d-flex align-items-center gap-4">
             <div class="bell-circ shadow">
-                <a href="./notification.html">
+                <a href="{{route('invitations.index')}}">
                     <i class="fas fa-bell position-relative ">
                         <span class="position-absolute top-0 start-100 translate-middle p-2 bg-success border border-light rounded-circle">
                             <span class="visually-hidden">New alerts</span>
-                            </span>
+                        </span>
                     </i>
                 </a>
             </div>

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Group extends Model
 {
+
     protected $fillable = ['group_name', 'admin_id', 'created_by', 'duration_days'];
 
     // Define the relationship with users
@@ -24,5 +25,15 @@ class Group extends Model
     public function wallet()
     {
         return $this->hasOne(GroupWallet::class);
+    }
+
+    public function users()
+    {
+        return $this->belongsToMany(User::class, 'group_members')->withPivot('has_contributed', 'has_withdrawn')->withTimestamps();
+    }
+
+    public function transactions()
+    {
+        return $this->hasMany(Transactions::class);
     }
 }

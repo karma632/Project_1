@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GroupController;
 use App\Http\Controllers\InvitationController;
+use App\Http\Controllers\PaymentController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -54,6 +55,11 @@ Route::middleware(['auth'])->group(function () {
     //route to carry out the invitation decline request
     Route::post('group/declineinvitations', [InvitationController::class, 'decline'])->name('decline.invite');
 
+    Route::post('group/payin', [PaymentController::class, 'payIn'])->name('pay.in');
+
+    Route::post('group/payout', [PaymentController::class, 'payOut'])->name('pay.out');
+
+    Route::get('group/transactions', [PaymentController::class, 'showTransactions'])->name('show.transactions');
 });
 
 

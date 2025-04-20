@@ -45,4 +45,23 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // User belongs to one groups (with pivot data)
+    public function groups()
+    {
+        return $this->belongsTo(Group::class, 'group_members')
+            ->withPivot('has_contributed', 'has_withdrawn')
+            ->withTimestamps();
+    }
+
+    // User has many transactions
+    public function transactions()
+    {
+        return $this->hasMany(Transactions::class);
+    }
+
+    public function dashboardWallet()
+{
+    return $this->hasOne(DashboardWallet::class, 'user_id');
+}
 }

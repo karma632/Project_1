@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use App\Models\Group;
 use App\Models\GroupMember;
 use App\Models\GroupWallet;
+use App\Models\Transactions;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 
 
@@ -82,8 +83,7 @@ class GroupController extends Controller
         return redirect()->route('show.group')->with('status', 'Group created successfully.');
     }
 
-    public function showGroup()
-    {
+    public function showGroup(){
     $userId = Auth::id();
 
     // Fetch groups where the user is an active member (including creator)
@@ -93,9 +93,14 @@ class GroupController extends Controller
         ->with(['members.user', 'wallet']) // Eager load members and their user details, plus wallet
         ->get();
 
-    return view('osusu-pages.group', compact('groups'));
+        // Fetch transactions for each group the user is a member of or the creator
+    $transactions = Transactions::whereIn('group_id', $groups->pluck('id'))
+        ->orderBy('created_at', 'desc')  // Optional: order transactions by date
+        ->paginate(5);
+
+    return view('osusu-pages.group', compact('groups', 'transactions'));
     }
-    
+
 }
 
 

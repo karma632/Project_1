@@ -13,9 +13,12 @@ a{
     border-radius: 20px;
 }
 
+
 input{
-    outline: none;
-    border: none;
+    box-shadow: none !important;
+    border: 1px solid #7AC231 !important;
+    outline: none !important;
+    box-shadow: none !important;
 }
 
 .search-btn{
@@ -30,6 +33,12 @@ input{
     border-radius: 20px;
     padding: 9px;
     width: 35%;
+}
+
+.searc-btn input{
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
 }
 
 .top-text{
@@ -296,6 +305,31 @@ input{
 .closegroup:hover{
     background: #ea3232;
     color: white;
+}
+
+/* Pagination Styles */
+.pagination .page-item .page-link {
+    border-radius: 5px;
+    font-size: 16px;
+    background-color: #f8f9fa;
+    color: #7AC231; /* Green color */
+    transition: all 0.3s ease;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #7AC231; /* Green color */
+    color: #fff;
+    border-color: #7AC231;
+}
+
+.pagination .page-item.disabled .page-link {
+    color: #6c757d;
+    cursor: not-allowed;
+}
+
+.pagination .page-item:hover .page-link {
+    background-color: #6DAE2D; /* Darker shade on hover */
+    color: #fff;
 }
 
 @media (min-width: 992px) {
