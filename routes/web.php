@@ -1,13 +1,14 @@
 <?php
 
-use App\Http\Controllers\AddmembersController;
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\GroupController;
-use App\Http\Controllers\InvitationController;
-use App\Http\Controllers\PaymentController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\GroupController;
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\AddmembersController;
+use App\Http\Controllers\InvitationController;
+use App\Http\Controllers\GroupJoinRequestController;
 
 
 
@@ -67,6 +68,16 @@ Route::middleware(['auth'])->group(function () {
 
     //route to show the transactions
     Route::get('group/transactions', [PaymentController::class, 'showTransactions'])->name('show.transactions');
+
+    //route to show all available groups so a user can request to join
+    Route::get('/groups', [GroupController::class, 'allGroups'])->name('all.groups');
+
+    Route::post('/join-request', [GroupJoinRequestController::class, 'store'])->name('group.join.request');
+
+    Route::post('/join-request/approve', [GroupJoinRequestController::class, 'approve'])->name('group.join.approve');
+    Route::post('/join-request/decline', [GroupJoinRequestController::class, 'decline'])->name('group.join.decline');
+
+
 });
 
 

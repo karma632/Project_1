@@ -55,7 +55,7 @@ class AddmembersController extends Controller
         if ($existingMember) {
             return redirect()->back()->with('error', 'User is already a member of this group.');
         }
-        return redirect()->back()->with('error', 'User is already a member of a group.');
+        return redirect()->back()->with('error', 'User is already a member of a group.' );
     }
 
     // Count how many users are currently in the group

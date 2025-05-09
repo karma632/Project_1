@@ -20,7 +20,12 @@
      @endif
 
     <h4>Pending Invitations</h4>
-    @forelse ($invitations as $invite)
+
+    @if (count($invitations) === 0 && count($joinRequests) === 0)
+        <p>No invitations or join requests.</p>
+    @endif
+
+    @foreach ($invitations as $invite)
         <div class="card mb-2 p-3">
             <p>You’ve been invited to join <strong>{{ $invite->group->group_name }}</strong></p>
             <div class="d-flex gap-3">
@@ -37,8 +42,24 @@
                 </form>
             </div>
         </div>
-    @empty
-        <p>No pending invitations.</p>
-    @endforelse
+    @endforeach
+    @foreach ($joinRequests as $request)
+        <div class="card p-3 mb-2">
+            <p><strong>{{ $request->user->name }}</strong> wants to join your group <strong class="text-success">{{ $request->group->group_name }}</strong></p>
+            <div class="d-flex gap-3">
+                <form method="POST" action="{{ route('group.join.approve', $request->id) }}">
+                    @csrf
+                     <input type="hidden" name="request_id" value="{{ $request->id }}">
+                    <button class="btn btn-success">Approve</button>
+                </form>
+                <form method="POST" action="{{ route('group.join.decline', $request->id) }}">
+                    @csrf
+                     <input type="hidden" name="request_id" value="{{ $request->id }}">
+                    <button class="btn btn-danger">Decline</button>
+                </form>
+            </div>
+        </div>
+    @endforeach
+
 </div>
 @endsection

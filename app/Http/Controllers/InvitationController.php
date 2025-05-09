@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Group;
 use App\Models\GroupMember;
 use Illuminate\Http\Request;
 use App\Models\GroupInvitation;
+use App\Models\GroupJoinRequest;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 
 class InvitationController extends Controller
@@ -12,12 +15,24 @@ class InvitationController extends Controller
     //controller to show the notifications page
     public function index()
     {
-        $invitations = GroupInvitation::where('user_id', Auth::id())
-                        ->where('status', 'pending')
-                        ->with('group')
-                        ->get();
+        $user = Auth::user();
 
-        return view('osusu-pages.notifications', compact('invitations'));
+        $invitations = GroupInvitation::where('user_id', Auth::id())
+                                        ->where('status', 'pending')
+                                        ->with('group')
+                                        ->get();
+        // Check if the user is an admin of any group
+        $adminGroup = Group::where('admin_id', $user->id)->first();
+        $joinRequests = [];
+
+    if ($adminGroup) {
+        $joinRequests = GroupJoinRequest::where('group_id', $adminGroup->id)
+            ->where('status', 'pending')
+            ->with(['user', 'group'])
+            ->get();
+    }
+
+    return view('osusu-pages.notifications', compact('invitations', 'joinRequests'));
     }
 
     //controller to accept an invitation

@@ -72,7 +72,7 @@
                                         <i class="fas fa-plus pt-1"></i>
                                         <p class="mb-0">Add members</p>
                                     </button>
-                                @endif  
+                                @endif
                                 <button class="d-flex gap-2 group-btn3" data-bs-toggle="modal" data-bs-target="#payOutModal_{{ $group->id }}">
                                     <i class="fas fa-arrow-down pt-1"></i>
                                     <p class="mb-0">Pay out</p>
@@ -148,7 +148,7 @@
                                                         @endif
 
 
-                                                        <td>{{ \Carbon\Carbon::parse($transaction->date)->format('M d, Y') }}</td>
+                                                        <td>{{ \Carbon\Carbon::parse($transaction->created_at)->format('M d, Y') }}</td>
                                                         <td>{{ $transaction->user->name }}</td>
 
                                                         @if ($transaction->type === 'pay_in')
@@ -156,7 +156,7 @@
                                                         @else
                                                             <td class="text-danger  ">- ₦{{ number_format($transaction->amount, 2) }}</td>
                                                         @endif
-                                                       
+
                                                         <td>{{ $transaction->description }}</td>
                                                     </tr>
                                                 @endforeach
@@ -194,7 +194,7 @@
 
                                 @endif
 
-                                
+
                             </div>
 
                         </div>
@@ -297,7 +297,7 @@
                                     <div class="modal-body">
                                         <div class="mb-3">
                                             <label for="user_email" class="form-label">Amount</label>
-                                            <input type="number" name="amount" placeholder="Enter amount" id="amount" required class="form-control" min="1">
+                                            <input type="number" step="any" name="amount" placeholder="Enter amount" id="amount" required class="form-control">
                                         </div>
                                     </div>
                                     <div class="modal-footer">
@@ -324,7 +324,7 @@
                                     <div class="modal-body">
                                         <div class="mb-3">
                                             <label for="user_email" class="form-label">Amount</label>
-                                            <input type="number" name="amount" placeholder="Enter amount" id="amount" required class="form-control" min="1">
+                                            <input type="number" step="any" name="amount" placeholder="Enter amount" id="amount" required class="form-control" min="1">
                                         </div>
                                     </div>
                                     <div class="modal-footer">
@@ -336,6 +336,7 @@
                         </div>
                     </div>
 
+                    {{-- Modal to close group --}}
                     <div class="modal fade" id="closegroupModal_{{ $group->id }}" tabindex="-1" aria-labelledby="closegroupModalLabel" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered">
                             <div class="modal-content">

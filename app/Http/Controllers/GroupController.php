@@ -7,6 +7,7 @@ use App\Models\GroupMember;
 use App\Models\GroupWallet;
 use App\Models\Transactions;
 use Illuminate\Http\Request;
+use App\Models\GroupJoinRequest;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 
@@ -115,7 +116,7 @@ class GroupController extends Controller
         //Check if the authenticated user is the admin of the group
         if (Auth::id() === $group->admin_id) {
             $membersUserIds = GroupMember::where('group_id', $groupId)->pluck('user_id');
-        
+
             $contributionsExist = Transactions::where('group_id', $groupId)
                 ->whereIn('user_id', $membersUserIds)
                 ->exists();
@@ -134,10 +135,21 @@ class GroupController extends Controller
         if ($group->members()->exists()) {
             return back()->with('error', 'You cannot close this group. Some members are still in the group.');
         }
-       
+
     }
 
-    
+    public function allGroups()
+    {
+        $groups = Group::latest()->withCount('members')->paginate(12);
+
+        $pendingRequest = GroupJoinRequest::where('user_id', auth()->id())
+            ->where('status', 'pending')
+            ->with(['group'])
+            ->get();
+
+        return view('osusu-pages.allgroups', compact('groups', 'pendingRequest'));
+    }
+
 }
 
 

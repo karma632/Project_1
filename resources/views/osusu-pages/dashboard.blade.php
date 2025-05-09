@@ -8,7 +8,7 @@
 <div class="container cont-top">
     <!-- error messeage for group creation -->
     {{-- validation errors --}}
-        @if ($errors->any())
+    @if ($errors->any())
         <ul class="alert alert-danger p-3" id="AllMessage">
             @foreach ($errors->all() as $error )
                 <p class="mb-0 text-danger">{{$error}}</p>
@@ -16,10 +16,17 @@
         </ul>
     @endif
 
+    <!-- success message for group request sent succesfully -->
+    @if(session('status'))
+        <div class="alert alert-success" id="AllMessage">
+            {{ session('status') }}
+        </div>
+    @endif
+
     <!-- error message to show that the user can only create one group -->
     @if (session('danger'))
         <div class="alert alert-danger" id="AllMessage">
-            {{ session('danger') }}
+            {{ session('danger', ) }}
         </div>
     @endif
 
@@ -95,9 +102,92 @@
                 </div>
             </div>
         </div>
+
+        {{-- all group cards --}}
+        <div class="pb-3">
+            <div class="d-flex justify-content-between pt-3">
+                <div>
+                    <p class="">Recent groups</p>
+                </div>
+                <div>
+                    <a href="{{ route('all.groups') }}" class="text-primary">View all groups</a>
+                </div>
+            </div>
+
+            <div class="position-relative">
+                <div id="groupScroll" class="d-flex overflow-auto" style="gap: 1rem;">
+                    @foreach($groups as $group)
+
+                        {{-- // Check if the user has a pending request for this group --}}
+                        @php
+                            $hasPendingRequest = $pendingRequest->where('group_id', $group->id)->isNotEmpty();
+                        @endphp
+
+                            <div class="card gc-cd" style="min-width: 250px; flex-shrink: 0;">
+                                <div class="card-body ">
+                                    <h5 class="card-title">{{ $group->group_name }}</h5>
+                                    <p class="card-text" style="font-size: 14px;">
+                                        Created by: {{ $group->admin->name ?? 'Unknown' }}<br>
+                                        Members: {{ $group->members_count }}<br>
+                                        Contribution Cycle: {{ $group->duration_days }} days
+                                    </p>
+                                    <!-- Request Join Button -->
+                                    @if($hasPendingRequest)
+                                        <button class="btn btn-secondary btn-sm p-2" disabled>Pending</button>
+                                    @elseif($group->members->contains('user_id', auth()->id()))
+                                        <span class="badge bg-success p-3">You're a member</span>
+                                    @else
+                                        <button class="btn btn-primary btn-sm p-2" data-bs-toggle="modal" data-bs-target="#requestjoinModal-{{ $group->id }}" type="submit">View Group Info</button>
+                                    @endif
+                                </div>
+                            </div>
+
+
+                             {{-- join group request modal --}}
+                            <div class="modal fade " id="requestjoinModal-{{ $group->id }}" tabindex="-1" aria-labelledby="requestjoinModalLabel-{{ $group->id }}" aria-hidden="true" >
+                                <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content">
+                                    <form action="{{ route('group.join.request')}}" method="POST">
+                                        @csrf
+                                        <div class="modal-header">
+                                        <h5 class="modal-title">Terms and Conditions</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+
+                                            <p>Group ID: {{ $group->id }}</p>
+
+                                            <p>By clicking "Join Group",
+                                                you agree to the terms and conditions of this group,
+                                                including contribution rules, rotation order,
+                                                and group duration as set by the group admin.
+                                            </p>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="" id="checkDefault" required>
+                                                <label class="form-check-label" for="checkDefault">
+                                                Do you accept the terms and conditions?
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <input type="hidden" name="group_id" value="{{ $group->id }}">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                            <button type="submit" class="btn btn-success">Join group</button>
+                                        </div>
+                                    </form>
+                                </div>
+                                </div>
+                            </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+
+
     </div>
     <!-- Invoice Table -->
-    <div class="mt-5 mb-3 inv-card">
+    <div class="mt-3 mb-3 inv-card">
                         <div class="px-1">
                             <div class="pt-3 inv-text">
                             <p>Transactions</p>
@@ -162,47 +252,47 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
 
-            <form action="{{ route('createGroup') }}"   method="POST" id="group-create">
-                @csrf
+                <form action="{{ route('createGroup') }}"   method="POST" id="group-create">
+                    @csrf
 
-                @if (session('error'))
-                    <div class="alert alert-danger" id="AllMessage">
-                        {{ session('error') }}
-                    </div>
-                @endif
+                    @if (session('error'))
+                        <div class="alert alert-danger" id="AllMessage">
+                            {{ session('error') }}
+                        </div>
+                    @endif
 
-                <div class="modal-header">
-                    <h5 class="modal-title" id="createGroupModalLabel">Create Group</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <label for="group-name" class="form-label">Group Name</label>
-                        <input type="text" name="group_name" class="form-control">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="createGroupModalLabel">Create Group</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="group-name" class="form-label">Group Name</label>
+                            <input type="text" name="group_name" class="form-control">
+                        </div>
 
-                    <div class="mb-3">
-                        <label for="duration" class="form-label">Contribution Duration:</label>
-                        <input  type="number" name="duration" id="duration" required class="form-control" placeholder="Enter duration">
-                    </div>
+                        <div class="mb-3">
+                            <label for="duration" class="form-label">Contribution Duration:</label>
+                            <input  type="number" name="duration" id="duration" required class="form-control" placeholder="Enter duration">
+                        </div>
 
-                    <div class="mb-3">
-                        <label for="duration_unit">Select Unit:</label>
-                        <select class="durationtab" name="duration_unit" id="duration_unit" required>
-                            <option value="days">Days</option>
-                            <option value="weeks">Weeks</option>
-                            <option value="months">Months</option>
-                        </select>
+                        <div class="mb-3">
+                            <label for="duration_unit">Select Unit:</label>
+                            <select class="durationtab" name="duration_unit" id="duration_unit" required>
+                                <option value="days">Days</option>
+                                <option value="weeks">Weeks</option>
+                                <option value="months">Months</option>
+                            </select>
+                        </div>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="submit" class="btn btn-success">Create Group</button>
-                </div>
-            </form>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-success">Create Group</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
-</div>
 
 </div>
 @endsection
