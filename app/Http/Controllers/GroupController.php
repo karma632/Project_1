@@ -100,7 +100,7 @@ class GroupController extends Controller
         // Fetch transactions for each group the user is a member of or the creator
     $transactions = Transactions::whereIn('group_id', $groups->pluck('id'))
         ->orderBy('created_at', 'desc')  // Optional: order transactions by date
-        ->paginate(5);
+        ->paginate(4);
 
     return view('osusu-pages.group', compact('groups', 'transactions'));
     }

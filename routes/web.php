@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\GroupController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\TransferController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AddmembersController;
 use App\Http\Controllers\InvitationController;
@@ -76,6 +77,9 @@ Route::middleware(['auth'])->group(function () {
 
     Route::post('/join-request/approve', [GroupJoinRequestController::class, 'approve'])->name('group.join.approve');
     Route::post('/join-request/decline', [GroupJoinRequestController::class, 'decline'])->name('group.join.decline');
+
+    //route to show the the deposit page
+    Route::get('/deposit', [TransferController::class, 'showDeposit'])->name('show.deposit');
 
 
 });

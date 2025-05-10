@@ -1,4 +1,4 @@
-@extends('layouts.index')
+@extends( 'layouts.index')
 
 @section('title')
     Dashboard
@@ -42,9 +42,9 @@
                     </div>
                 </div>
             </div>
-            <!-- Balance Card -->
+            <!-- Create Group Card -->
             <div>
-                <div class="mt-5">
+                <div class="mt-3">
                     <div class="pt-2 ps-1">
                         <p class="ove-txt">Overview</p>
                     </div>
@@ -65,10 +65,13 @@
                     </div>
                 </div>
             </div>
+
+           
         </div>
+
         <div class="col-lg-6">
         <!-- Quick action card -->
-            <div class="mt-5 shadow round-sid mb-5 pb-3 fs-3 quik-box">
+            {{-- <div class="mt-5 shadow round-sid mb-5 pb-3 fs-3 quik-box">
             <div class="p-2 pt-2 mt-3">
                 <p class="quick-text">Quick Actions</p>
             </div>
@@ -90,9 +93,9 @@
                     <p class="under-txt">Betting</p>
                 </div>
             </div>
-            </div>
+            </div> --}}
             <!--Refer Box-->
-            <div class="mb-3 shadow round-sid d-flex align-items-center justify-content-around p-2 pt-3 ref-box text-white ">
+            {{-- <div class="mb-3 shadow round-sid d-flex align-items-center justify-content-around p-2 pt-3 ref-box text-white ">
                 <div>
                     <i class="fas fa-people-group ref-icon"></i>
                 </div>
@@ -100,6 +103,140 @@
                     <p class="re-text">Refer a friend and earn up to <br>
                         ₦1,000 airtime!</p>
                 </div>
+            </div> --}}
+
+            <!-- Invoice Table -->
+            <div class="mt-3 mb-3 inv-card">
+                <div class="px-1">
+                    <div class="pt-3 inv-text">
+                    <p>Transactions</p>
+                    </div>
+                </div>
+
+                {{-- <div class="table-responsive px-2">
+                    <table class="table table-borderless t-main">
+                        <thead>
+                            <tr class="green-tb">
+                            <th scope="col">No</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Recipient</th>
+                            <th scope="col">Amount</th>
+                            <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                            <td>#BCS101</td>
+                            <td>Mar 30, 2022</td>
+                            <td>John Doe</td>
+                            <td>₦109,560.04</td>
+                            <td>
+                                <p class="canc-btn">Cancelled</p>
+                            </td>
+                            </tr>
+                            <tr class="green-tb">
+                            <td>#BCS101</td>
+                            <td>Mar 30, 2022</td>
+                            <td>Thomas White</td>
+                            <td>₦123,890.54</td>
+                            <td>
+                                <p class="paid-btn">Paid</p>
+                            </td>
+                            </tr>
+                            <tr>
+                            <td>#BCS101</td>
+                            <td>Mar 30, 2022</td>
+                            <td>Clinton Vincent</td>
+                            <td>₦89,560.04</td>
+                            <td>
+                                <p class="over-btn">Overdue</p>
+                            </td>
+                            </tr>
+                            <tr class="green-tb">
+                                <td>#BCS101</td>
+                                <td>Mar 30, 2022</td>
+                                <td>Grace James</td>
+                                <td>₦13,860.50</td>
+                                <td>
+                                    <p class="unpaid-btn">Unpaid</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div> --}}
+
+                 <div class="row gy-3">
+                    <!-- Transaction Item 1 - Failed -->
+                    <div class="col-12">
+                    <div class="bg-white border rounded p-3 shadow-sm hover-shadow transition-shadow">
+                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start">
+                        <div class="d-flex align-items-center mb-3 mb-md-0">
+                            <div class="rounded-circle bg-success bg-opacity-10 d-flex justify-content-center align-items-center me-3" style="width: 40px; height: 40px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#7AC231" class="bi bi-arrow-down-right" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M2.5 2.5a.5.5 0 0 1 .5-.5H13a.5.5 0 0 1 0 1H3.707l9.147 9.146a.5.5 0 0 1-.708.708L3 3.707V13a.5.5 0 0 1-1 0V3a.5.5 0 0 1 .5-.5z"/>
+                            </svg>
+                            </div>
+                            <div>
+                                <p class="fw-semibold mb-1">Deposit</p>
+                                <small class="text-muted">1st Jan, 08:32 - YAKUBU PRECIOUS ADURA</small>
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <p class="fw-bold mb-1">₦58,250.00</p>
+                            <span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25">Failed</span>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+
+                    <!-- Transaction Item 2 - Success -->
+                    <div class="col-12">
+                    <div class="bg-white border rounded p-3 shadow-sm hover-shadow transition-shadow">
+                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start">
+                        <div class="d-flex align-items-center mb-3 mb-md-0">
+                            <div class="rounded-circle bg-success bg-opacity-10 d-flex justify-content-center align-items-center me-3" style="width: 40px; height: 40px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#7AC231" class="bi bi-arrow-up-right" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M13.5 13.5a.5.5 0 0 1-.5.5H3a.5.5 0 0 1 0-1h9.293L3.146 3.854a.5.5 0 1 1 .708-.708L13 12.293V3a.5.5 0 0 1 1 0v10a.5.5 0 0 1-.5.5z"/>
+                            </svg>
+                            </div>
+                            <div>
+                            <p class="fw-semibold mb-1">Money Sent</p>
+                            <small class="text-muted">1st Jan, 08:32 - YAKUBU PRECIOUS ADURA</small>
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <p class="fw-bold mb-1">₦58,250.00</p>
+                            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25">Success</span>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+
+                    <div class="col-12">
+                    <div class="bg-white border rounded p-3 shadow-sm hover-shadow transition-shadow">
+                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start">
+                        <div class="d-flex align-items-center mb-3 mb-md-0">
+                            <div class="rounded-circle bg-success bg-opacity-10 d-flex justify-content-center align-items-center me-3" style="width: 40px; height: 40px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#7AC231" class="bi bi-arrow-up-right" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M13.5 13.5a.5.5 0 0 1-.5.5H3a.5.5 0 0 1 0-1h9.293L3.146 3.854a.5.5 0 1 1 .708-.708L13 12.293V3a.5.5 0 0 1 1 0v10a.5.5 0 0 1-.5.5z"/>
+                            </svg>
+                            </div>
+                            <div>
+                            <p class="fw-semibold mb-1">Money Sent</p>
+                            <small class="text-muted">1st Jan, 08:32 - YAKUBU PRECIOUS ADURA</small>
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <p class="fw-bold mb-1">₦58,250.00</p>
+                            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25">Success</span>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container mt-4">
             </div>
         </div>
 
@@ -143,7 +280,7 @@
                             </div>
 
 
-                             {{-- join group request modal --}}
+                            {{-- join group request modal --}}
                             <div class="modal fade " id="requestjoinModal-{{ $group->id }}" tabindex="-1" aria-labelledby="requestjoinModalLabel-{{ $group->id }}" aria-hidden="true" >
                                 <div class="modal-dialog modal-dialog-centered">
                                 <div class="modal-content">
@@ -183,69 +320,8 @@
                 </div>
             </div>
         </div>
-
-
     </div>
-    <!-- Invoice Table -->
-    <div class="mt-3 mb-3 inv-card">
-                        <div class="px-1">
-                            <div class="pt-3 inv-text">
-                            <p>Transactions</p>
-                            </div>
-                        </div>
 
-                        <div class="table-responsive px-2">
-                            <table class="table table-borderless t-main">
-                                <thead>
-                                    <tr class="green-tb">
-                                    <th scope="col">No</th>
-                                    <th scope="col">Date</th>
-                                    <th scope="col">Recipient</th>
-                                    <th scope="col">Amount</th>
-                                    <th scope="col">Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                    <td>#BCS101</td>
-                                    <td>Mar 30, 2022</td>
-                                    <td>John Doe</td>
-                                    <td>₦109,560.04</td>
-                                    <td>
-                                        <p class="canc-btn">Cancelled</p>
-                                    </td>
-                                    </tr>
-                                    <tr class="green-tb">
-                                    <td>#BCS101</td>
-                                    <td>Mar 30, 2022</td>
-                                    <td>Thomas White</td>
-                                    <td>₦123,890.54</td>
-                                    <td>
-                                        <p class="paid-btn">Paid</p>
-                                    </td>
-                                    </tr>
-                                    <tr>
-                                    <td>#BCS101</td>
-                                    <td>Mar 30, 2022</td>
-                                    <td>Clinton Vincent</td>
-                                    <td>₦89,560.04</td>
-                                    <td>
-                                        <p class="over-btn">Overdue</p>
-                                    </td>
-                                    </tr>
-                                    <tr class="green-tb">
-                                        <td>#BCS101</td>
-                                        <td>Mar 30, 2022</td>
-                                        <td>Grace James</td>
-                                        <td>₦13,860.50</td>
-                                        <td>
-                                            <p class="unpaid-btn">Unpaid</p>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-    </div>
 
     <!-- modal to create group -->
     <div class="modal fade " id="createGroupModal" tabindex="-1" aria-labelledby="createGroupModalLabel" aria-hidden="true" >

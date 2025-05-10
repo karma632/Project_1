@@ -115,7 +115,7 @@
 
                         <!-- Invoice Table -->
                         <div class="container down-main">
-                            <div class="mt-5 mb-3 inv-card shadow">
+                            <div class="mt-4 inv-card shadow">
                                 <div class="px-1 d-flex justify-content-between align-items-center">
                                     <div class="pt-3 inv-text">
                                         <p>Transactions</p>
@@ -123,11 +123,11 @@
                                 </div>
 
                                 <!-- Table of transactions -->
-                                <div class="table-responsive px-2">
+                                <div class="px-2">
                                     @if ($transactions->isEmpty())
                                         <p class="text-center" style="padding: 4rem;">No transactions found.</p>
                                     @else
-                                        <table class="table table-border t-main">
+                                        {{-- <table class="table table-border t-main">
                                             <thead class="table-light">
                                                 <tr>
                                                     <th scope="col">Type</th>
@@ -161,14 +161,55 @@
                                                     </tr>
                                                 @endforeach
                                             </tbody>
-                                        </table>
+                                        </table> --}}
+                                        @foreach ($transactions as $transaction)
+                                            <div class="row gy-3">
+                                            <!-- Transaction Item 1 - -->
+                                            <div class="col-12 mb-3">
+                                                <div class="bg-white border rounded p-3 shadow-sm hover-shadow transition-shadow mt-1">
+                                                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start">
+                                                        <div class="d-flex align-items-center mb-3 mb-md-0">
+                                                            <div class="rounded-circle bg-success bg-opacity-10 d-flex justify-content-center align-items-center me-3" style="width: 40px; height: 40px;">
+                                                                @if ($transaction->type === 'pay_in')
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#7AC231" class="bi bi-arrow-up-right" viewBox="0 0 16 16">
+                                                                        <path fill-rule="evenodd" d="M13.5 2.5a.5.5 0 0 1 .5.5V13a.5.5 0 0 1-1 0V3.707l-9.146 9.147a.5.5 0 0 1-.708-.708L12.293 3H2a.5.5 0 0 1 0-1h11z"/>
+                                                                    </svg>
+                                                                @else
+                                                                    <div class="rounded-circle bg-danger bg-opacity-10 d-flex justify-content-center align-items-center" style="width: 40px; height: 40px;">    
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#DC3545" class="bi bi-arrow-down-right" viewBox="0 0 16 16">
+                                                                            <path fill-rule="evenodd" d="M2.5 2.5a.5.5 0 0 1 .5-.5H13a.5.5 0 0 1 0 1H3.707l9.147 9.146a.5.5 0 0 1-.708.708L3 3.707V13a.5.5 0 0 1-1 0V3a.5.5 0 0 1 .5-.5z"/>
+                                                                        </svg>
+                                                                    </div>
+                                                                @endif
+                                                            </div>
+                                                            <div>
+                                                                @if ($transaction->type === 'pay_in')
+                                                                    <p class="fw-semibold mb-1 text-success">{{ $transaction->description }}</p>
+                                                                @else
+                                                                    <p class="fw-semibold mb-1 text-danger">{{ $transaction->description }}</p>
+                                                                @endif
+                                                            <small class="text-muted">{{ \Carbon\Carbon::parse($transaction->created_at)->format('M d, Y') }}-{{ $transaction->user->name }}</small>
+                                                            </div>
+                                                        </div>
+                                                        <div class="text-end">
+                                                            @if ($transaction->type === 'pay_in')
+                                                                <p class="fw-bold mb-1 text-success"> + ₦{{ number_format($transaction->amount, 2) }}</p>
+                                                            @else
+                                                            <p class="fw-bold mb-1 text-danger"> + ₦{{ number_format($transaction->amount, 2) }}</p>
+                                                            @endif
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            </div>
+                                        @endforeach
                                     @endif
                                 </div>
 
                                 <!-- Pagination -->
                                 @if($transactions->isNotEmpty())
                                 <nav aria-label="Page navigation example">
-                                    <ul class="pagination justify-content-end">
+                                    <ul class="pagination justify-content-end gap-2">
                                         <!-- Previous Page Link -->
                                         <li class="page-item {{ $transactions->onFirstPage() ? 'disabled' : '' }}">
                                             <a class="page-link" href="{{ $transactions->previousPageUrl() }}" aria-label="Previous">
@@ -193,167 +234,163 @@
                                 </nav>
 
                                 @endif
-
-
-                            </div>
-
-                        </div>
-
-
-
-
-                    <!-- Add Members Modal -->
-                    <div class="modal fade" id="addMembersModal_{{ $group->id }}" tabindex="-1" aria-labelledby="addMembersModalLabel_{{ $group->id }}" aria-hidden="true">
-                        <div class="modal-dialog modal-dialog-centered">
-                            <div class="modal-content">
-                                <form action="{{ route('addMember', $group->id) }}" method="POST">
-                                    @csrf
-                                    <input type="hidden" name="group_id" value="{{ $group->id }}">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title" id="addMembersModalLabel_{{ $group->id }}">Add Members to {{ $group->group_name }}</h5>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                    </div>
-                                    <div class="modal-body">
-                                        <div class="mb-3">
-                                            <label for="user_email" class="form-label">Member's Email</label>
-                                            <input type="email" name="user_email" id="user_email" placeholder="Enter new member's email" required class="form-control">
-                                        </div>
-                                    </div>
-                                    <div class="modal-footer">
-                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                                        <button type="submit" class="btn btn-success">Send invitation</button>
-                                    </div>
-                                </form>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Remove Member Confirmation Modal -->
-                    @foreach ($group->members as $member)
-                        <div class="modal fade" id="RemovememberModal_{{ $member->id }}" tabindex="-1" aria-labelledby="RemovememberModalLabel" aria-hidden="true">
+
+                        <!-- Add Members Modal -->
+                        <div class="modal fade" id="addMembersModal_{{ $group->id }}" tabindex="-1" aria-labelledby="addMembersModalLabel_{{ $group->id }}" aria-hidden="true">
                             <div class="modal-dialog modal-dialog-centered">
                                 <div class="modal-content">
-
-
-                                    {{-- to Confirm if the logged in user wants to leave the group --}}
-                                    @if(auth()->user()->id !== $group->admin_id && $member->user->id === auth()->user()->id)
-                                        <div class="modal-header">
-                                            <h5 class="modal-title" id="RemovememberModalLabel">Confirm to leave group</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                        </div>
-
-                                        <div class="modal-body">
-                                            Are you sure you want to leave <span class="fw-bold text-danger">{{ $group->group_name }} ?</span>
-                                        </div>
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                                            <form action="{{route('leave.group')}}" method="POST">
-                                                @csrf
-                                                <input type="hidden" name="group_id" value="{{ $group->id }}">
-                                                <input type="hidden" name="user_id" value="{{ $member->user->id }}">
-                                                <button type="submit" class="btn btn-danger">Leave</button>
-                                            </form>
-                                        </div>
-
-                                    @else
-
-                                    {{-- to Confirm if the logged in user(the admin) wants to remove a member from the group --}}
-                                        <div class="modal-header">
-                                            <h5 class="modal-title" id="RemovememberModalLabel">Confirm To Remove Member</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                        </div>
-                                        <div class="modal-body">
-                                            Are you sure you want to remove <span class="fw-bold text-danger">{{ $member->user->name ?? 'Unknown' }} ?</span>
-                                        </div>
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                                            <form action="{{route('removeMember')}}" method="POST">
-                                                @csrf
-                                                <input type="hidden" name="group_id" value="{{ $group->id }}">
-                                                <input type="hidden" name="user_id" value="{{ $member->user->id }}">
-                                                <button type="submit" class="btn btn-danger">Remove</button>
-                                            </form>
-                                        </div>
-
-                                    @endif
-
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
-
-                    <!-- Pay In Modal -->
-                    <div class="modal fade" id="payinModal_{{ $group->id }}" tabindex="-1" aria-labelledby="payinModalLabel_{{ $group->id }}" aria-hidden="true">
-                        <div class="modal-dialog modal-dialog-centered">
-                            <div class="modal-content">
-                                <form action="{{ route('pay.in', $group->id) }}" method="POST">
-                                    @csrf
-                                    <input type="hidden" name="group_id" value="{{ $group->id }}">
-                                    <input type="hidden" name="user_id" value="{{ auth()->id() }} ">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title" id="payinModalLabel_{{ $group->id }}">Contribute to {{ $group->group_name }}</h5>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                    </div>
-                                    <div class="modal-body">
-                                        <div class="mb-3">
-                                            <label for="user_email" class="form-label">Amount</label>
-                                            <input type="number" step="any" name="amount" placeholder="Enter amount" id="amount" required class="form-control">
-                                        </div>
-                                    </div>
-                                    <div class="modal-footer">
-                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                                        <button type="submit" class="btn btn-success">Pay in</button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Pay Out Modal -->
-                    <div class="modal fade" id="payOutModal_{{ $group->id }}" tabindex="-1" aria-labelledby="payOutModalLabel_{{ $group->id }}" aria-hidden="true">
-                        <div class="modal-dialog modal-dialog-centered">
-                            <div class="modal-content">
-                                <form action="{{ route('pay.out', $group->id) }}" method="POST">
-                                    @csrf
-                                    <input type="hidden" name="group_id" value="{{ $group->id }}">
-                                    <input type="hidden" name="user_id" value="{{ auth()->id() }} ">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title" id="payOutModalLabel_{{ $group->id }}">Withdraw from {{ $group->group_name }}</h5>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                    </div>
-                                    <div class="modal-body">
-                                        <div class="mb-3">
-                                            <label for="user_email" class="form-label">Amount</label>
-                                            <input type="number" step="any" name="amount" placeholder="Enter amount" id="amount" required class="form-control" min="1">
-                                        </div>
-                                    </div>
-                                    <div class="modal-footer">
-                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                                        <button type="submit" class="btn btn-success">Pay out</button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-
-                    {{-- Modal to close group --}}
-                    <div class="modal fade" id="closegroupModal_{{ $group->id }}" tabindex="-1" aria-labelledby="closegroupModalLabel" aria-hidden="true">
-                        <div class="modal-dialog modal-dialog-centered">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h5 class="modal-title" id="closegroupModalLabel">Confirm To close group</h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                    Are you sure you want to close <span class="fw-bold text-danger">{{ $group->group_name ?? 'Unknown' }} ?</span>
-                                </div>
-                                <div class="modal-footer">
-                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                                    <form action="{{route('close.group')}}" method="POST">
+                                    <form action="{{ route('addMember', $group->id) }}" method="POST">
                                         @csrf
                                         <input type="hidden" name="group_id" value="{{ $group->id }}">
-                                        <button type="submit" class="btn btn-danger">Close</button>
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="addMembersModalLabel_{{ $group->id }}">Add Members to {{ $group->group_name }}</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="mb-3">
+                                                <label for="user_email" class="form-label">Member's Email</label>
+                                                <input type="email" name="user_email" id="user_email" placeholder="Enter new member's email" required class="form-control">
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                            <button type="submit" class="btn btn-success">Send invitation</button>
+                                        </div>
                                     </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Remove Member Confirmation Modal -->
+                        @foreach ($group->members as $member)
+                            <div class="modal fade" id="RemovememberModal_{{ $member->id }}" tabindex="-1" aria-labelledby="RemovememberModalLabel" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content">
+
+
+                                        {{-- to Confirm if the logged in user wants to leave the group --}}
+                                        @if(auth()->user()->id !== $group->admin_id && $member->user->id === auth()->user()->id)
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="RemovememberModalLabel">Confirm to leave group</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+
+                                            <div class="modal-body">
+                                                Are you sure you want to leave <span class="fw-bold text-danger">{{ $group->group_name }} ?</span>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                <form action="{{route('leave.group')}}" method="POST">
+                                                    @csrf
+                                                    <input type="hidden" name="group_id" value="{{ $group->id }}">
+                                                    <input type="hidden" name="user_id" value="{{ $member->user->id }}">
+                                                    <button type="submit" class="btn btn-danger">Leave</button>
+                                                </form>
+                                            </div>
+
+                                        @else
+
+                                        {{-- to Confirm if the logged in user(the admin) wants to remove a member from the group --}}
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="RemovememberModalLabel">Confirm To Remove Member</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                Are you sure you want to remove <span class="fw-bold text-danger">{{ $member->user->name ?? 'Unknown' }} ?</span>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                <form action="{{route('removeMember')}}" method="POST">
+                                                    @csrf
+                                                    <input type="hidden" name="group_id" value="{{ $group->id }}">
+                                                    <input type="hidden" name="user_id" value="{{ $member->user->id }}">
+                                                    <button type="submit" class="btn btn-danger">Remove</button>
+                                                </form>
+                                            </div>
+
+                                        @endif
+
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+
+                        <!-- Pay In Modal -->
+                        <div class="modal fade" id="payinModal_{{ $group->id }}" tabindex="-1" aria-labelledby="payinModalLabel_{{ $group->id }}" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content">
+                                    <form action="{{ route('pay.in', $group->id) }}" method="POST">
+                                        @csrf
+                                        <input type="hidden" name="group_id" value="{{ $group->id }}">
+                                        <input type="hidden" name="user_id" value="{{ auth()->id() }} ">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="payinModalLabel_{{ $group->id }}">Contribute to {{ $group->group_name }}</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="mb-3">
+                                                <label for="user_email" class="form-label">Amount</label>
+                                                <input type="number" step="any" name="amount" placeholder="Enter amount" id="amount" required class="form-control">
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                            <button type="submit" class="btn btn-success">Pay in</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pay Out Modal -->
+                        <div class="modal fade" id="payOutModal_{{ $group->id }}" tabindex="-1" aria-labelledby="payOutModalLabel_{{ $group->id }}" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content">
+                                    <form action="{{ route('pay.out', $group->id) }}" method="POST">
+                                        @csrf
+                                        <input type="hidden" name="group_id" value="{{ $group->id }}">
+                                        <input type="hidden" name="user_id" value="{{ auth()->id() }} ">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="payOutModalLabel_{{ $group->id }}">Withdraw from {{ $group->group_name }}</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="mb-3">
+                                                <label for="user_email" class="form-label">Amount</label>
+                                                <input type="number" step="any" name="amount" placeholder="Enter amount" id="amount" required class="form-control" min="1">
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                            <button type="submit" class="btn btn-success">Pay out</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Modal to close group --}}
+                        <div class="modal fade" id="closegroupModal_{{ $group->id }}" tabindex="-1" aria-labelledby="closegroupModalLabel" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="closegroupModalLabel">Confirm To close group</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        Are you sure you want to close <span class="fw-bold text-danger">{{ $group->group_name ?? 'Unknown' }} ?</span>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                        <form action="{{route('close.group')}}" method="POST">
+                                            @csrf
+                                            <input type="hidden" name="group_id" value="{{ $group->id }}">
+                                            <button type="submit" class="btn btn-danger">Close</button>
+                                        </form>
+                                    </div>
                                 </div>
                             </div>
                         </div>

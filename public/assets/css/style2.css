@@ -149,6 +149,18 @@
     border: 1px solid #7AC231;
 }
 
+.depo-button{
+    background-color: #7AC231;
+    color: white;
+    padding: 9px;
+    border: none;
+    border-radius: 7px;
+}
+
+.depo-th {
+    color: #7AC231;
+}
+
 /* Extra small devices (phones, 600px and down) */
 @media only screen and (max-width: 600px) {
     .dashboard-img{
