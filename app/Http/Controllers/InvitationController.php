@@ -38,6 +38,8 @@ class InvitationController extends Controller
     //controller to accept an invitation
     public function accept(Request $request)
     {
+        $user = Auth::user();
+
         $invitation = GroupInvitation::findOrFail($request->invitation_id);
 
         if ($invitation->status !== 'pending') {
@@ -51,6 +53,13 @@ class InvitationController extends Controller
         if ($memberCount >= 4) {
             return redirect()->route('invitations.index')->with('error', 'This group is already full. You cannot join.');
         }
+
+        $anyGroupMember = GroupMember::where('user_id', $user->id)->exists();
+
+        if ($anyGroupMember) {
+            return redirect()->back()->with('error', 'You are a member of the group.' );
+        }
+
 
         // Add to group
         GroupMember::create([

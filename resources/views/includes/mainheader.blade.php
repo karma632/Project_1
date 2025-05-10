@@ -31,7 +31,6 @@
                         </a>
                         </button>
                         <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="#"><i class="fas fa-gear pe-3"></i> Settings</a></li>
                         <li><a class="dropdown-item" href=""><i class="fas fa-user pe-3"></i> My Profile</a></li>
                         <li><hr class="dropdown-divider"></li>
                         <li><a class="dropdown-item text-danger logout-btn1 " data-bs-toggle="modal" data-bs-target="#logoutModal" href="#"><i class="fas fa-arrow-right-from-bracket text-danger pe-3"></i> Logout</a></li>
@@ -50,7 +49,7 @@
             <p class="mb-1 top-text">Hi {{ Auth::user()->name }},</p>
             <h1 class="sec-text">Welcome Back</h1>
         </div>
-        <div class="d-flex align-items-center gap-4">
+        <div class="d-flex align-items-center gap-2">
             <div class="bell-circ shadow">
                 <a href="{{route('invitations.index')}}">
                     <i class="fas fa-bell position-relative ">

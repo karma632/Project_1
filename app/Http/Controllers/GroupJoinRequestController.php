@@ -32,6 +32,12 @@ class GroupJoinRequestController extends Controller
             return redirect()->back()->with('danger', 'Join request already sent for this group.');
         }
 
+        $anyGroupMember = GroupMember::where('user_id', $user->id)->exists();
+
+        if ($anyGroupMember) {
+            return redirect()->back()->with('danger', 'You are a member of a group.' );
+        }
+
         GroupJoinRequest::create([
             'group_id' => $request->group_id,
             'user_id' => $user->id,
@@ -52,7 +58,7 @@ class GroupJoinRequestController extends Controller
 
         // Check if limit has been reached
         if ($memberCount >= 4) {
-            return redirect()->back()->with('error', 'Join request declined.');
+            return redirect()->back()->with('error', 'Maximum amount of members met.');
         }
 
         // Check if the user already belongs to any group
@@ -87,7 +93,7 @@ class GroupJoinRequestController extends Controller
             $groupJoinRequest = GroupJoinRequest::findOrFail( $request->request_id);
 
             // Decline the request
-        
+
             $groupJoinRequest->update(['status' => 'declined']);
 
 
