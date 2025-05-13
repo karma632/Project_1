@@ -68,7 +68,7 @@ class GroupController extends Controller
         $group = Group::create([
             'group_name' => $request->group_name,
             'description' => $request->description,
-            'total_amount' => $request->contribution_amount, // Total amount is contribution amount multiplied by duration
+            'total_amount' => $request->total_amount, // Total amount is contribution amount multiplied by duration
             'contribution_frequency' => $request->contribution_frequency,
             'contribution_amount' => $request->contribution_amount,
             'created_by' => $user->id,
@@ -110,15 +110,17 @@ class GroupController extends Controller
             ->orderBy('created_at', 'desc')  // Optional: order transactions by date
             ->paginate(4);
 
-        //to display the progression bar
-        $group = $groups->first();
-        $totalTarget = $group->total_amount; // This is the overall group target amount.
+        $group = $groups->first(); // from $groups = Group::whereHas(...)->get();
 
-        // Get total contribution amount for the group
-        $totalContributed = GroupWallet::where('group_id', $group->id)->sum('balance');
+        if ($group) {
+            $totalTarget = $group->total_amount;
+            $totalContributed = GroupWallet::where('group_id', $group->id)->sum('balance');
 
-        // Calculate progress percentages
-        $groupProgress = ($totalContributed / $totalTarget) * 100;
+            // Avoid division by zero
+            $groupProgress = $totalTarget > 0 ? ($totalContributed / $totalTarget) * 100 : 0;
+        } else {
+            $groupProgress = 0; // Default if no group exists
+        }
 
         return view('osusu-pages.group', compact('groups', 'transactions','groupProgress'));
     }
@@ -139,9 +141,9 @@ class GroupController extends Controller
                 ->whereIn('user_id', $membersUserIds)
                 ->exists();
 
-            if ($contributionsExist) {
-                return back()->with('error', 'You cannot close the group. Some members have already contributed.');
-            }
+            //if ($contributionsExist) {
+             //   return back()->with('error', 'You cannot close the group. Some members have already contributed.');
+           // }
 
             //closes the group
             $group->delete(); // or use $group->update(['status' => 'closed']);

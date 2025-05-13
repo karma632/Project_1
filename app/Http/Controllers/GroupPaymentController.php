@@ -27,6 +27,20 @@ class GroupPaymentController extends Controller
         $group = Group::findOrFail($request->group_id);
         $amount = $request->amount;
 
+       $contributionAmount = $group->contribution_amount;
+        $totalContributed = $group->wallet->balance;
+        $target = $group->total_amount;
+
+         // Stop payment if group target already reached
+        if ($totalContributed >= $target) {
+            return redirect()->back()->with('error', 'Target amount already reached. No further contributions allowed.');
+        }
+
+        // Check if amount matches the fixed contribution amount
+        if ($amount != $contributionAmount) {
+            return redirect()->back()->with('error', 'You must contribute exactly ₦' . number_format($contributionAmount, 2));
+        }
+
         // Retrieve the user's wallet and check if it has enough balance
         $userWallet = $user->dashboardWallet;
         if (!$userWallet || $userWallet->balance < $amount) {
@@ -43,6 +57,7 @@ class GroupPaymentController extends Controller
         // Add the amount to the group's wallet
         $groupWallet->balance += $amount;
         $groupWallet->save();
+
 
         // Mark user as contributed to the group
         GroupMember::where('group_id', $group->id)
@@ -104,8 +119,7 @@ class GroupPaymentController extends Controller
 
         //Get the next eligible group member
         $nextEligibleMember = GroupMember::where('group_id', $group->id)
-            ->orderBy('id')
-            ->skip($withdrawnCount)
+            ->where('withdrawal_position', $withdrawnCount + 1)
             ->first();
 
         if (!$nextEligibleMember || $nextEligibleMember->user_id != $user->id) {

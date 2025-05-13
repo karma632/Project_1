@@ -43,7 +43,7 @@ setTimeout(function() {
     if (successMessage) {
         successMessage.style.display = "none";
     }
-}, 2000);
+}, 3000);
 
 
 

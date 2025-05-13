@@ -47,14 +47,16 @@
                                 </p>
                             </div>
 
-                            <!-- Main progress bar -->
-                            <div>
+                            <div class="">
+                                <!-- Main progress bar -->
                                 <div>
-                                    <p style="font-size: 15px" class="fw-bold">Total Amount: {{ number_format($group->total_amount,2)}}</p>
-                                </div>
-                                <div class="progress" style="height: 30px;">
-                                    <div class="progress-bar" role="progressbar" style="width: {{ $groupProgress }}%; background-color:#03D17A" aria-valuenow="{{ $groupProgress }}" aria-valuemin="0" aria-valuemax="100">
-                                        {{ number_format($groupProgress, 2) }}%
+                                    <div>
+                                        <p style="font-size: 15px" class="fw-bold">Total Amount: {{ number_format($group->total_amount,2)}}</p>
+                                    </div>
+                                    <div class="progress" style="height: 30px;">
+                                        <div class="progress-bar" role="progressbar" style="width: {{ $groupProgress }}%; background-color:#03D17A" aria-valuenow="{{ $groupProgress }}" aria-valuemin="0" aria-valuemax="100">
+                                            {{ number_format($groupProgress, 2) }}%
+                                        </div>
                                     </div>
                                 </div>
                             </div>
