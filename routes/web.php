@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DepositController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
@@ -79,12 +80,10 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/join-request/decline', [GroupJoinRequestController::class, 'decline'])->name('group.join.decline');
 
     //route to show the the deposit page
-    Route::get('/deposit', [TransferController::class, 'showDeposit'])->name('show.deposit');
+    Route::get('/deposit', [DepositController::class, 'showDeposit'])->name('show.deposit');
 
-    Route::post('/payment/deposit', [TransferController::class, 'initiateDeposit'])->name('initiate.deposit');
-
-    Route::get('/payment/callback', [TransferController::class, 'handleCallback'])->name('payment.callback');
-
+    //route to set withdrawl position
+    Route::post('/withdraw-Position', [GroupPaymentController::class, 'setWithdrawalPosition'])->name('withdraw.position');
 
 });
 

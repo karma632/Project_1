@@ -18,7 +18,7 @@
         <div class="card mx-auto" style="max-width: 600px; border: none;">
             <div class="card-body p-4">
                 <h1 class="fw-bold fs-4 text-center pb-4 depo-th"> Deposit and start your Contribution journey</h1>
-            <form method="POST" action="{{ route('initiate.deposit') }}">
+            <form method="POST" action="#">
                 @csrf
                 <div class="mb-3">
                     <label for="email" class="form-label">Email</label>

@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Http;
 use App\Models\DashboardTransactions;
 
-class TransferController extends Controller
+class DepositController extends Controller
 {
     //
     public function showDeposit()
@@ -18,10 +18,7 @@ class TransferController extends Controller
     }
 
 
-    public function handleCallback(Request $request)
-    {
-        
-    }
+    
 
 }
 

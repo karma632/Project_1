@@ -37,4 +37,6 @@ class Group extends Model
         return $this->hasMany(GroupJoinRequest::class);
     }
 
+
+
 }

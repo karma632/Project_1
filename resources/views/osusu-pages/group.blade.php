@@ -77,6 +77,8 @@
                                     </div>
                                 </div>
                             </div>
+
+                            {{-- the contribution buttons --}}
                             <div class="pt-5 d-flex justify-content-evenly">
                                 <button class="d-flex gap-2 group-btn" data-bs-toggle="modal" data-bs-target="#payinModal_{{ $group->id }}">
                                     <i class="fas fa-arrow-up pt-1"></i>
@@ -89,44 +91,76 @@
                                         <p class="mb-0">Add members</p>
                                     </button>
                                 @endif
+
+                             @if ($positionsSet)
+                                <!-- Positions are set: Show Pay Out for all -->
                                 <button class="d-flex gap-2 group-btn3" data-bs-toggle="modal" data-bs-target="#payOutModal_{{ $group->id }}">
                                     <i class="fas fa-arrow-down pt-1"></i>
                                     <p class="mb-0">Pay out</p>
                                 </button>
+                            @elseif(auth()->check() && auth()->user()->id === $group->admin_id)
+                                <!-- Positions are NOT set: Show 'Pay out Position' ONLY for Admin -->
+                                <button class="d-flex gap-2 group-btn3" data-bs-toggle="modal" data-bs-target="#setWithdrawalModal_{{ $group->id }}">
+                                    <i class="fas fa-plus pt-1"></i>
+                                    <p class="mb-0">Pay out Position</p>
+                                </button>
+                            @endif
+
+
                             </div>
+
                         </div>
                         <!-- Members Card -->
                         <div class="col-lg-6 pt-4">
                             @if ($group->members->isEmpty())
                                 <p>No members yet.</p>
                             @else
+
                                 @foreach ($group->members as $member)
-                                    <div class="members-card d-flex justify-content-between mb-2">
-                                        <div>
-                                            <h2 class="pt-1">{{ $member->user->name ?? 'Unknown' }}</h2>
-                                            <p class="mb-0" style="font-size:15px ">{{ $group->contribution_frequency}}: {{number_format($group->contribution_amount, 2)}}</p>
-                                        </div>
-                                        <div class="d-flex gap-4">
-                                            <p class="mb-0 pt-2" style="color: white;">{{ $member->role }} </p>
+                                @if ($member->user_id == auth()->id())
+                                    @if ($isMyTurn)
+                                        <p class="text-success fw-bold mb-0">Your schedule withdraw date is: {{\Carbon\Carbon::parse($nextPayoutDate)->format('F jS \a\t h:i A')}}!</p>
+                                    @endif
+                                @endif   
+                                
 
-                                            {{-- if the logged in user is not an admin this button will not show --}}
-                                            @if(auth()->check())
-                                                {{-- Case 1: User is the admin and this is not the admin's own card --}}
-                                                @if(auth()->user()->id === $group->admin_id && $member->user->id !== auth()->user()->id)
-                                                    <button class="d-flex gap-2 group-btn0" data-bs-toggle="modal" data-bs-target="#RemovememberModal_{{ $member->id }}">
-                                                        <i class="fas fa-minus pt-1"></i>
-                                                    </button>
-
-                                                {{-- Case 2: User is not the admin and this is their own member card --}}
-                                                @elseif(auth()->user()->id !== $group->admin_id && $member->user->id === auth()->user()->id)
-                                                    <button class="d-flex gap-2 group-btn0" data-bs-toggle="modal" data-bs-target="#RemovememberModal_{{ $member->id }}">
-                                                        <i class="fas fa-minus pt-1"></i>
-                                                    </button>
+                                    <div class="members-card mb-2">
+                                        <div class=" d-flex justify-content-between ">
+                                            <div>
+                                                <h2 class="pt-1 mb-0">{{ $member->user->name ?? 'Unknown' }}</h2>
+                                            </div>
+                                        
+                                            <div class="d-flex gap-4">
+                                                <p class="mb-0 pt-2" style="color: white;">{{ $member->role }} </p>
+                                                {{-- if the logged in user is not an admin this button will not show --}}
+                                                @if(auth()->check())
+                                                    {{-- Case 1: User is the admin and this is not the admin's own card --}}
+                                                    @if(auth()->user()->id === $group->admin_id && $member->user->id !== auth()->user()->id)
+                                                        <button class="d-flex gap-2 group-btn0" data-bs-toggle="modal" data-bs-target="#RemovememberModal_{{ $member->id }}">
+                                                            <i class="fas fa-minus pt-1"></i>
+                                        
+                                                        </button>
+                                                    {{-- Case 2: User is not the admin and this is their own member card --}}
+                                                    @elseif(auth()->user()->id !== $group->admin_id && $member->user->id === auth()->user()->id)
+                                                        <button class="d-flex gap-2 group-btn0" data-bs-toggle="modal" data-bs-target="#RemovememberModal_{{ $member->id }}">
+                                                            <i class="fas fa-minus pt-1"></i>
+                                                        </button>
+                                                    @endif
                                                 @endif
-                                            @endif
+                                        
+                                            </div>
+                                        
                                         </div>
+                                         @if ($member->user_id == auth()->id())
+                                            <div class="d-flex justify-content-between mb-0">
+                                                <p class="mb-0 text-danger" style="font-size:15px ">{{ $group->contribution_frequency}}: {{number_format($group->contribution_amount, 2)}}</p>
+                                                <p class="mb-0">Pay-out Position: {{ $member->withdrawal_position }}</p>   
+                                            </div>
+                                         @endif
                                     </div>
+
                                 @endforeach
+                                
                             @endif
                         </div>
 
@@ -348,9 +382,8 @@
                                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                         </div>
                                         <div class="modal-body">
-                                            <div class="mb-3">
-                                                <label for="user_email" class="form-label">Amount</label>
-                                                <input type="number" step="any" name="amount" placeholder="Enter amount" id="amount" required class="form-control" >
+                                             <div class="mb-3">
+                                                <p>Pay in the Sum of {{ number_format($group->contribution_amount,2)}} To {{ $group->group_name }}</p>
                                             </div>
                                         </div>
                                         <div class="modal-footer">
@@ -376,8 +409,7 @@
                                         </div>
                                         <div class="modal-body">
                                             <div class="mb-3">
-                                                <label for="user_email" class="form-label">Amount</label>
-                                                <input type="number" step="any" name="amount" id="amount" placeholder="Enter amount" id="amount" required class="form-control" min="1">
+                                                <p>Withdraw the sum of {{ number_format($group->total_amount,2)}} from {{ $group->group_name }}</p>
                                             </div>
                                         </div>
                                         <div class="modal-footer">
@@ -388,6 +420,46 @@
                                 </div>
                             </div>
                         </div>
+
+                        <!-- Modal for Setting Withdrawal Positions -->
+                        <div class="modal fade" id="setWithdrawalModal_{{ $group->id }}" tabindex="-1" aria-labelledby="setWithdrawalModalLabel_{{ $group->id }}" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="setWithdrawalModalLabel_{{ $group->id }}">Set Withdrawal Positions for Group {{ $group->id }}</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <form id="withdrawalPositionsForm_{{ $group->id }}" action="{{route('withdraw.position')}}" method="POST">
+                                        @csrf
+                                        <input type="hidden" name="group_id" id="group_id_{{ $group->id }}" value="{{ $group->id }}"> <!-- Hidden field for group_id -->
+                                        <div class="modal-body">
+                                            <h6>Select Withdrawal Position for Each Member</h6>
+
+                                            <!-- Loop Through Group Members -->
+                                            @foreach($group->members as $member)
+                                                <div class="mb-1">
+                                                    <label for="withdrawal_position_{{ $member->id }}" class="form-label">{{ $member->user->name }}</label>
+                                                    <select id="withdrawal_position_{{ $member->id }}" name="withdrawal_position[{{ $member->id }}]" class="form-select withdrawal-select">
+                                                        <option value="1" {{ $member->withdrawal_position == 1 ? 'selected' : '' }}>Position 1</option>
+                                                        <option value="2" {{ $member->withdrawal_position == 2 ? 'selected' : '' }}>Position 2</option>
+                                                        <option value="3" {{ $member->withdrawal_position == 3 ? 'selected' : '' }}>Position 3</option>
+                                                        <option value="4" {{ $member->withdrawal_position == 4 ? 'selected' : '' }}>Position 4</option>
+                                                        <!-- Add more positions as necessary -->
+                                                    </select>
+                                                </div>
+                                            @endforeach
+                                        </div>
+
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                            <button type="submit" class="btn btn-primary">Save Positions</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+
 
                         {{-- Modal to close group --}}
                         <div class="modal fade" id="closegroupModal_{{ $group->id }}" tabindex="-1" aria-labelledby="closegroupModalLabel" aria-hidden="true">

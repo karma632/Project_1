@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Carbon\Carbon;
 use App\Models\Group;
 use App\Models\GroupMember;
 use App\Models\GroupWallet;
@@ -110,19 +111,49 @@ class GroupController extends Controller
             ->orderBy('created_at', 'desc')  // Optional: order transactions by date
             ->paginate(4);
 
-        $group = $groups->first(); // from $groups = Group::whereHas(...)->get();
+        //to get all groups
+        $group = $groups->first(); 
 
+        //to show target amount for the progression bar
         if ($group) {
             $totalTarget = $group->total_amount;
             $totalContributed = GroupWallet::where('group_id', $group->id)->sum('balance');
 
-            // Avoid division by zero
             $groupProgress = $totalTarget > 0 ? ($totalContributed / $totalTarget) * 100 : 0;
         } else {
-            $groupProgress = 0; // Default if no group exists
+            $groupProgress = 0;
         }
 
-        return view('osusu-pages.group', compact('groups', 'transactions','groupProgress'));
+        //to display and fetch individual withdrwal position
+        $positionsSet = $group ? $group->members->every(function($member) {
+            return !is_null($member->withdrawal_position);
+        }) : false;
+
+        if($group) {
+           $withdrawnCount = $group->members->where('has_withdrawn', true)->count();
+            $nextPosition = $withdrawnCount + 1;
+
+
+            $loggedInUserId = auth()->id();
+            $loggedInMember = $group->members->firstWhere('user_id', $loggedInUserId);
+
+            // Check if the logged-in user is a member of the group thrn show the
+            $isMyTurn = false;
+            if ($loggedInMember && $loggedInMember->withdrawal_position == $nextPosition && !$loggedInMember->has_withdrawn) {
+                $isMyTurn = true;
+            }
+
+            //to get the next payout date
+            $startdate = Carbon::parse($group->start_date);
+            $withdraw = $loggedInMember->withdrawal_position;
+            $duru = $group->duration_days;
+            $nextPayoutDate = $startdate->copy()->addDays($withdraw * $duru);
+        } else {
+            $isMyTurn = false;
+            $nextPayoutDate = null;
+        }
+
+        return view('osusu-pages.group', compact('groups', 'transactions','groupProgress', 'positionsSet', 'isMyTurn', 'nextPayoutDate'));
     }
 
     // This function is used to close the group (admin can close the group)
@@ -141,9 +172,9 @@ class GroupController extends Controller
                 ->whereIn('user_id', $membersUserIds)
                 ->exists();
 
-            //if ($contributionsExist) {
-             //   return back()->with('error', 'You cannot close the group. Some members have already contributed.');
-           // }
+            if ($contributionsExist) {
+                return back()->with('error', 'You cannot close the group. Some members have already contributed.');
+            }
 
             //closes the group
             $group->delete(); // or use $group->update(['status' => 'closed']);
@@ -158,6 +189,7 @@ class GroupController extends Controller
 
     }
 
+    //to show all the group on the dashboard page
     public function allGroups()
     {
         $groups = Group::latest()->withCount('members')->paginate(12);
