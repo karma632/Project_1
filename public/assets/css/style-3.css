@@ -282,7 +282,7 @@ input{
 }
 
 .durationtab{
-    width: 15rem;
+    width: 100%;
     padding-top: 7px;
     padding-bottom: 7px;
     border-radius: 5px;

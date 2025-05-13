@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Group extends Model
 {
 
-    protected $fillable = ['group_name', 'admin_id', 'created_by', 'duration_days'];
+    protected $fillable = ['group_name', 'admin_id', 'created_by', 'duration_days', 'description', 'contribution_frequency', 'contribution_amount', 'total_amount'];
 
     // Define the relationship with users
     public function admin()

@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\GroupController;
-use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\GroupPaymentController;
 use App\Http\Controllers\TransferController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AddmembersController;
@@ -62,13 +62,13 @@ Route::middleware(['auth'])->group(function () {
     Route::post('group/declineinvitations', [InvitationController::class, 'decline'])->name('decline.invite');
 
     //route to carryout payin
-    Route::post('group/payin', [PaymentController::class, 'payIn'])->name('pay.in');
+    Route::post('group/payin', [GroupPaymentController::class, 'payIn'])->name('pay.in');
 
     //route to carryout payout
-    Route::post('group/payout', [PaymentController::class, 'payOut'])->name('pay.out');
+    Route::post('group/payout', [GroupPaymentController::class, 'payOut'])->name('pay.out');
 
     //route to show the transactions
-    Route::get('group/transactions', [PaymentController::class, 'showTransactions'])->name('show.transactions');
+    Route::get('group/transactions', [GroupPaymentController::class, 'showTransactions'])->name('show.transactions');
 
     //route to show all available groups so a user can request to join
     Route::get('/groups', [GroupController::class, 'allGroups'])->name('all.groups');
@@ -80,6 +80,10 @@ Route::middleware(['auth'])->group(function () {
 
     //route to show the the deposit page
     Route::get('/deposit', [TransferController::class, 'showDeposit'])->name('show.deposit');
+
+    Route::post('/payment/deposit', [TransferController::class, 'initiateDeposit'])->name('initiate.deposit');
+
+    Route::get('/payment/callback', [TransferController::class, 'handleCallback'])->name('payment.callback');
 
 
 });

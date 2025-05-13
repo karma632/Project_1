@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use App\Http\Controllers\Controller;
 
-class PaymentController extends Controller
+class GroupPaymentController extends Controller
 {
     //function to handle payment into a group wallet
     // This function allows a user to contribute funds to a group wallet

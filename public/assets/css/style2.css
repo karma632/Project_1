@@ -161,6 +161,22 @@
     color: #7AC231;
 }
 
+.modal-content {
+    border: 1px solid #7AC231;
+    box-shadow: none !important;
+}
+
+.form-control, .form-select {
+    border: 1px solid #7AC231;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #7AC231;
+    box-shadow: none !important;
+}
+
 /* Extra small devices (phones, 600px and down) */
 @media only screen and (max-width: 600px) {
     .dashboard-img{

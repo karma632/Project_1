@@ -46,6 +46,20 @@
                                     @endif
                                 </p>
                             </div>
+
+                            <!-- Main progress bar -->
+                            <div>
+                                <div>
+                                    <p style="font-size: 15px" class="fw-bold">Total Amount: {{ number_format($group->total_amount,2)}}</p>
+                                </div>
+                                <div class="progress" style="height: 30px;">
+                                    <div class="progress-bar" role="progressbar" style="width: {{ $groupProgress }}%; background-color:#03D17A" aria-valuenow="{{ $groupProgress }}" aria-valuemin="0" aria-valuemax="100">
+                                        {{ number_format($groupProgress, 2) }}%
+                                    </div>
+                                </div>
+                            </div>
+
+                            {{-- wallet card --}}
                             <div class="mt-3 pb-3 shadow round-sid text-center bal-main">
                                 <div class="p-3 position-relative">
                                     <p>{{ $group->group_name }}</p>
@@ -88,6 +102,7 @@
                                     <div class="members-card d-flex justify-content-between mb-2">
                                         <div>
                                             <h2 class="pt-1">{{ $member->user->name ?? 'Unknown' }}</h2>
+                                            <p class="mb-0" style="font-size:15px ">{{ $group->contribution_frequency}}: {{number_format($group->contribution_amount, 2)}}</p>
                                         </div>
                                         <div class="d-flex gap-4">
                                             <p class="mb-0 pt-2" style="color: white;">{{ $member->role }} </p>
@@ -175,7 +190,7 @@
                                                                         <path fill-rule="evenodd" d="M13.5 2.5a.5.5 0 0 1 .5.5V13a.5.5 0 0 1-1 0V3.707l-9.146 9.147a.5.5 0 0 1-.708-.708L12.293 3H2a.5.5 0 0 1 0-1h11z"/>
                                                                     </svg>
                                                                 @else
-                                                                    <div class="rounded-circle bg-danger bg-opacity-10 d-flex justify-content-center align-items-center" style="width: 40px; height: 40px;">    
+                                                                    <div class="rounded-circle bg-danger bg-opacity-10 d-flex justify-content-center align-items-center" style="width: 40px; height: 40px;">
                                                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#DC3545" class="bi bi-arrow-down-right" viewBox="0 0 16 16">
                                                                             <path fill-rule="evenodd" d="M2.5 2.5a.5.5 0 0 1 .5-.5H13a.5.5 0 0 1 0 1H3.707l9.147 9.146a.5.5 0 0 1-.708.708L3 3.707V13a.5.5 0 0 1-1 0V3a.5.5 0 0 1 .5-.5z"/>
                                                                         </svg>
@@ -333,7 +348,7 @@
                                         <div class="modal-body">
                                             <div class="mb-3">
                                                 <label for="user_email" class="form-label">Amount</label>
-                                                <input type="number" step="any" name="amount" placeholder="Enter amount" id="amount" required class="form-control">
+                                                <input type="number" step="any" name="amount" placeholder="Enter amount" id="amount" required class="form-control" >
                                             </div>
                                         </div>
                                         <div class="modal-footer">
@@ -360,7 +375,7 @@
                                         <div class="modal-body">
                                             <div class="mb-3">
                                                 <label for="user_email" class="form-label">Amount</label>
-                                                <input type="number" step="any" name="amount" placeholder="Enter amount" id="amount" required class="form-control" min="1">
+                                                <input type="number" step="any" name="amount" id="amount" placeholder="Enter amount" id="amount" required class="form-control" min="1">
                                             </div>
                                         </div>
                                         <div class="modal-footer">

@@ -20,8 +20,12 @@ class GroupController extends Controller
        // validates the group name to make sure it's not duplicated
         $request->validate([
             'group_name' => 'required|string|max:255|unique:groups,group_name',
+            'description' => 'required|string|max:500',
+            'total_amount' => 'required|numeric|min:1', // Ensure it's a positive number
             'duration' => 'required|integer|min:1', // Ensure it's a positive number
-            'duration_unit' => 'required|in:days,weeks,months' // Only accept these units
+            'duration_unit' => 'required|in:days,weeks,months',// Only accept these units
+            'contribution_frequency' => 'required|in:daily,weekly,monthly',
+            'contribution_amount' => 'required|numeric|min:1',
         ]);
 
 
@@ -63,6 +67,10 @@ class GroupController extends Controller
         // Create the group
         $group = Group::create([
             'group_name' => $request->group_name,
+            'description' => $request->description,
+            'total_amount' => $request->contribution_amount, // Total amount is contribution amount multiplied by duration
+            'contribution_frequency' => $request->contribution_frequency,
+            'contribution_amount' => $request->contribution_amount,
             'created_by' => $user->id,
             'admin_id' => $user->id, // Assign the current user as the admin
             'duration_days' => $duration, // Store duration in days
@@ -88,21 +96,31 @@ class GroupController extends Controller
 
     // This function is used to show the group page
     public function showGroup(){
-    $userId = Auth::id();
+        $userId = Auth::id();
 
-    // Fetch groups where the user is an active member (including creator)
-    $groups = Group::whereHas('members', function ($query) use ($userId) {
-            $query->where('user_id', $userId);
-        })
-        ->with(['members.user', 'wallet']) // Eager load members and their user details, plus wallet
-        ->get();
+        // Fetch groups where the user is an active member plus the group admin
+        $groups = Group::whereHas('members', function ($query) use ($userId) {
+                $query->where('user_id', $userId);
+            })
+            ->with(['members.user', 'wallet']) // Eager load members and their user details, plus wallet
+            ->get();
 
         // Fetch transactions for each group the user is a member of or the creator
-    $transactions = Transactions::whereIn('group_id', $groups->pluck('id'))
-        ->orderBy('created_at', 'desc')  // Optional: order transactions by date
-        ->paginate(4);
+        $transactions = Transactions::whereIn('group_id', $groups->pluck('id'))
+            ->orderBy('created_at', 'desc')  // Optional: order transactions by date
+            ->paginate(4);
 
-    return view('osusu-pages.group', compact('groups', 'transactions'));
+        //to display the progression bar
+        $group = $groups->first();
+        $totalTarget = $group->total_amount; // This is the overall group target amount.
+
+        // Get total contribution amount for the group
+        $totalContributed = GroupWallet::where('group_id', $group->id)->sum('balance');
+
+        // Calculate progress percentages
+        $groupProgress = ($totalContributed / $totalTarget) * 100;
+
+        return view('osusu-pages.group', compact('groups', 'transactions','groupProgress'));
     }
 
     // This function is used to close the group (admin can close the group)

@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade'); // Links wallet to a user
             $table->decimal('balance', 10, 2)->default(0.00); // Stores the user's wallet balance
-            $table->timestamps();
+            $table->timestamps(); 
         });
     }
 
