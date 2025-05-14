@@ -43,5 +43,5 @@ setTimeout(function() {
     if (successMessage) {
         successMessage.style.display = "none";
     }
-}, 3000);
+}, 5000);
 

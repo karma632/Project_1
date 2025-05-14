@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->string('reference')->unique();
             $table->string('status');
+            $table->string('email')->unique();
             $table->decimal('amount', 10, 2);
             $table->string('gateway')->default('paystack');
             $table->string('description')->nullable();

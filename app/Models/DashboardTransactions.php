@@ -13,6 +13,7 @@ class DashboardTransactions extends Model
         'amount',
         'gateway',
         'description',
+        'email',
     ];
 
     public function Dashboardtransactions()

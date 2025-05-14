@@ -10,7 +10,7 @@
 
     <div class="container cont-top">
 
-        @if (session('danger'))
+        @if (session ('danger'))
             <div class="alert alert-danger" id="AllMessage">
                 {{ session('danger', ) }}
             </div>
@@ -18,11 +18,11 @@
         <div class="card mx-auto" style="max-width: 600px; border: none;">
             <div class="card-body p-4">
                 <h1 class="fw-bold fs-4 text-center pb-4 depo-th"> Deposit and start your Contribution journey</h1>
-            <form method="POST" action="#">
+            <form action="{{route('deposit.initiate')}}" method="POST">
                 @csrf
                 <div class="mb-3">
                     <label for="email" class="form-label">Email</label>
-                    <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required>
+                    <input type="email" class="form-control" id="email" name="email" value="{{ auth()->user()->email }}"placeholder="Enter your email" required>
                 </div>
 
                 <div class="mb-3">

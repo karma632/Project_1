@@ -1,15 +1,16 @@
 <?php
 
-use App\Http\Controllers\DepositController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\GroupController;
-use App\Http\Controllers\GroupPaymentController;
+use App\Http\Controllers\DepositController;
 use App\Http\Controllers\TransferController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AddmembersController;
 use App\Http\Controllers\InvitationController;
+use App\Http\Controllers\GroupPaymentController;
+use App\Http\Controllers\TransactionsController;
 use App\Http\Controllers\GroupJoinRequestController;
 
 
@@ -81,10 +82,14 @@ Route::middleware(['auth'])->group(function () {
 
     //route to show the the deposit page
     Route::get('/deposit', [DepositController::class, 'showDeposit'])->name('show.deposit');
+    Route::post('/initiate', [DepositController::class, 'initialize'])->name('deposit.initiate');
+    Route::get('/payment/callback', [DepositController::class, 'callback'])->name('payment.callback');
 
     //route to set withdrawl position
     Route::post('/withdraw-Position', [GroupPaymentController::class, 'setWithdrawalPosition'])->name('withdraw.position');
 
+    //route to show all transactions
+    Route::get('/all-transaction', [TransactionsController::class, 'showTransactions'])->name('all.transactions');
 });
 
 

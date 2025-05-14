@@ -58,7 +58,7 @@ class AuthController extends Controller
         // Get the logged-in user
         $dashwallet = DashboardWallet::firstOrCreate(
             ['user_id' => $user->id],
-            ['balance' => 100000.00] // Default balance
+            ['balance' => 0.00] // Default balance
         );
 
         \Log::info('Wallet Balance:', ['balance' => $dashwallet->balance]);
