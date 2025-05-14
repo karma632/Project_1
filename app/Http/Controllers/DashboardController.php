@@ -18,7 +18,7 @@ class DashboardController extends Controller
         //checks the database for the user if the user has a dashboard wallet linked to them
         $dashboardWallet = DashboardWallet::where('user_id', auth()->id())->first();
         $groups = Group::latest()->take(4)->withCount('admin', 'members')->get();
-        
+
         $pendingRequest = GroupJoinRequest::where('user_id', auth()->id())
             ->where('status', 'pending')
             ->with(['group'])
@@ -26,7 +26,8 @@ class DashboardController extends Controller
 
         // Retrieve transactions related to the user's groups
         $transactions = Transactions::whereIn('group_id', $groups->pluck('id'))
-            ->orderBy('created_at', 'desc')  // Order transactions by creation date
+            ->where('user_id', auth()->id())
+            ->orderBy('created_at', 'desc')
             ->paginate(2);
 
         // Retrieve dashboard transactions (assuming this is related to the user)

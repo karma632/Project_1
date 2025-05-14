@@ -73,7 +73,7 @@ class DepositController extends Controller
             'reference' => $paymentDetails['reference'],
             'email' => $paymentDetails['customer']['email'],
             'amount' => $paymentDetails['amount'] / 100,
-            'description' => 'Deposit into wallet with paystack',
+            'description' => 'Deposit with paystack',
             'status' => 'success',
             'channel' => $paymentDetails['channel'] ?? 'paystack',
         ]);

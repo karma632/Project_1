@@ -71,41 +71,6 @@
         </div>
 
         <div class="col-lg-6">
-        <!-- Quick action card -->
-            {{-- <div class="mt-5 shadow round-sid mb-5 pb-3 fs-3 quik-box">
-            <div class="p-2 pt-2 mt-3">
-                <p class="quick-text">Quick Actions</p>
-            </div>
-            <div class="d-flex align-items-center justify-content-around text-center">
-                <div class="bagg-icon">
-                    <i class="fas fa-briefcase bag-icon pb-2 pt-2 p-3"></i>
-                    <p class="under-txt">Data</p>
-                </div>
-                <div class="phone-icon">
-                    <img  class="quicks-icon pb-2 pt-2" src="./assets/images/phone-icon.svg" alt="">
-                    <p class="under-txt">Airtime</p>
-                </div>
-                <div class="tv-icon">
-                    <img class="quick-icon pb-2 pt-2" src="./assets/images/tv-icon.svg" alt="">
-                    <p class="under-txt">Cable TV</p>
-                </div>
-                <div class="ball-icon">
-                    <img class="quick-icon pb-2 pt-2" src="./assets/images/ball-icon.svg" alt="">
-                    <p class="under-txt">Betting</p>
-                </div>
-            </div>
-            </div> --}}
-            <!--Refer Box-->
-            {{-- <div class="mb-3 shadow round-sid d-flex align-items-center justify-content-around p-2 pt-3 ref-box text-white ">
-                <div>
-                    <i class="fas fa-people-group ref-icon"></i>
-                </div>
-                <div>
-                    <p class="re-text">Refer a friend and earn up to <br>
-                        ₦1,000 airtime!</p>
-                </div>
-            </div> --}}
-
             <!-- Invoice Table -->
             <div class="mt-3 mb-3 inv-card">
                 <div class="px-1">
@@ -124,7 +89,7 @@
                                 <p>No transactions made yet.</p>
                             </div>
                         @endif
-                        
+
                         {{-- Display the last 2 group contribution transactions --}}
                         @foreach ($transactions as $transaction)
                             <div class="bg-white border rounded p-3 shadow-sm hover-shadow transition-shadow mb-3">
@@ -161,7 +126,7 @@
                                             </svg>
                                         </div>
                                         <div>
-                                            <p class="fw-semibold mb-1">Deposit</p>
+                                            <p class="fw-semibold mb-1">{{ $dashboardTransaction->description }}</p>
                                             <small class="text-muted">{{ $dashboardTransaction->created_at->format('d M, Y H:i') }}</small>
                                         </div>
                                     </div>
