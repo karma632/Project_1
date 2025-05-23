@@ -16,7 +16,7 @@
                 <div class="offcanvas-body">
                     <ul class="list-unstyled">
                         <li class="py-3 icon-s">
-                            <a href="/dashboard" class="icon-a">
+                            <a href="{{route('show.dash')}}" class="icon-a">
                                 <i class="fas fa-grip px-4"></i> Dashboard
                             </a>
                         </li>
@@ -27,7 +27,7 @@
                             </a>
                         </li>
                         <li class="py-3 icon-s">
-                            <a href="./tranx.html" class="icon-a">
+                            <a href="{{ route('all.transactions')}}" class="icon-a">
                                 <i class="fas fa-arrow-right-arrow-left px-4"></i>
                                 Transactions
                             </a>

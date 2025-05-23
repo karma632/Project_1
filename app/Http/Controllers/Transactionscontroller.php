@@ -15,16 +15,17 @@ class TransactionsController extends Controller
     //
     public function showTransactions() {
           $groups = Group::latest()->take(4)->withCount('admin', 'members')->get();
-        
+
         // Retrieve transactions related to the user's groups
         $transactions = Transactions::whereIn('group_id', $groups->pluck('id'))
-            ->orderBy('created_at', 'desc')  // Order transactions by creation date
-            ->paginate(2);
+            ->where('user_id', auth()->id())
+            ->orderBy('created_at', 'desc')
+            ->paginate(3);
 
         // Retrieve dashboard transactions (assuming this is related to the user)
         $dashboardTransactions = DashboardTransactions::where('user_id', auth()->id())
             ->orderBy('created_at', 'desc')
-            ->paginate(1);
+            ->paginate(3);
 
         return view('osusu-pages.alltransactionspage', [
             'transactions' => $transactions,  // Pass transactions data

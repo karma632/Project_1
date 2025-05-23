@@ -9,7 +9,7 @@
         <div class="dashboard-list d-none d-lg-block">
             <ul class="list-unstyled">
                 <li class="py-3 icon-s">
-                    <a href="/dashboard" class="icon-a d-flex justify-content-between">
+                    <a href="{{route('show.dash')}}" class="icon-a d-flex justify-content-between">
                         <div class="icon-s1"><i class="fas fa-grip px-4"></i> Dashboard</div>
                     </a>
                 </li>
@@ -21,7 +21,7 @@
                 </li>
 
                 <li class="py-3 icon-s">
-                    <a href="#" class="icon-a d-flex justify-content-between">
+                    <a href="{{ route('all.transactions')}}" class="icon-a d-flex justify-content-between">
                         <div class="icon-s1"><i class="fas fa-arrow-right-arrow-left px-4"></i>Transactions</div>
                     </a>
                 </li>

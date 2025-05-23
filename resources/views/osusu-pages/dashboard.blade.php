@@ -5,7 +5,7 @@
 @endsection
 
 @section('content')
-<div class="container cont-top">
+<div class="container cont-top mb-3">
     <!-- error messeage for group creation -->
     {{-- validation errors --}}
     @if ($errors->any() )

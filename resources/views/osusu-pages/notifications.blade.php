@@ -19,10 +19,12 @@
          </div>
      @endif
 
-    <h4>Pending Invitations</h4>
+
 
     @if (count($invitations) === 0 && count($joinRequests) === 0)
-        <p>No invitations or join requests.</p>
+        <div class="text-center"style="padding-bottom: 10rem; padding-top: 8rem;">
+            <h5>No invitations or join requests.</h5>
+        </div>
     @endif
 
     @foreach ($invitations as $invite)
