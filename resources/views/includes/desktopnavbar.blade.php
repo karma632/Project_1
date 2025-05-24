@@ -37,7 +37,7 @@
                     </a>
                 </li>
                 <li class="py-3 icon-s">
-                    <a href="#" class="icon-a d-flex justify-content-between">
+                    <a href=" {{ route('show.profile') }}" class="icon-a d-flex justify-content-between">
                         <div>
                             <i class="fas fa-user px-4"></i>
                             My Account

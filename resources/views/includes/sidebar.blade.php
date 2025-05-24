@@ -33,7 +33,7 @@
                             </a>
                         </li>
                         <li class="py-3 icon-s">
-                            <a href="" class="icon-a d-flex justify-content-between">
+                            <a href="{{route('show.deposit')}}" class="icon-a d-flex justify-content-between">
                                 <div class="icon-s1"><i class="fas fa-piggy-bank px-4"></i>Deposit</div>
                             </a>
                         </li>
@@ -43,7 +43,7 @@
                             </a>
                         </li>
                         <li class="py-3 icon-s">
-                            <a href="" class="icon-a d-flex justify-content-between">
+                            <a href="{{ route('show.profile') }}" class="icon-a d-flex justify-content-between">
                                 <div>
                                     <i class="fas fa-user px-4"></i>
                                     My Account

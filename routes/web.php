@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
@@ -90,6 +91,10 @@ Route::middleware(['auth'])->group(function () {
 
     //route to show all transactions
     Route::get('/all-transaction', [TransactionsController::class, 'showTransactions'])->name('all.transactions');
+
+    Route::get('/profile', [ProfileController::class, 'showprofile'])->name('show.profile');
+    Route::post('/profile-update', [ProfileController::class, 'updateProfile'])->name('update.profile');
+
 });
 
 

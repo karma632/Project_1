@@ -31,7 +31,7 @@
                         </a>
                         </button>
                         <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href=""><i class="fas fa-user pe-3"></i> My Profile</a></li>
+                        <li><a class="dropdown-item" href="{{ route('show.profile') }}"><i class="fas fa-user pe-3"></i> My Profile</a></li>
                         <li><hr class="dropdown-divider"></li>
                         <li><a class="dropdown-item text-danger logout-btn1 " data-bs-toggle="modal" data-bs-target="#logoutModal" href="#"><i class="fas fa-arrow-right-from-bracket text-danger pe-3"></i> Logout</a></li>
                         </ul>
@@ -70,6 +70,7 @@
     <div class="d-lg-block green-dark1">
                     <hr class="green-dark mt-0">
     </div>
+
     <!-- Logout Confirmation Modal -->
     <div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">

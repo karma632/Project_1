@@ -7,11 +7,11 @@
 @section('content')
 <div class="container cont-top">
     <!-- success message for group created succesfully -->
-    @if(session('status'))
-        <div class="alert alert-success" id="AllMessage">
-            {{ session('status') }}
-        </div>
-    @endif
+@if(session('status'))
+    <div class="alert alert-success" id="AllMessage">
+        {{ session('status') }}
+    </div>
+@endif
 
      @if (session('error'))
          <div class="alert alert-danger" id="AllMessage">
