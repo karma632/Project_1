@@ -71,6 +71,7 @@
           <!-- Text on the Right -->
           <div class="col-lg-6 ms-4 d-none d-lg-block">
               <div class="text-end regtxt">
+                  <img src= "{{ asset('assets/images/logoooooo-removebg-preview.png') }}" alt="logo" style="width: 150px; margin-top: -100px;">
                   <h1 class="fw-bold">Powering progress, together.</h1>
                   <h2 class="fs-6 text-muted mt-3">
                     This platform makes it so easy to contribute to causes that matter.<br />

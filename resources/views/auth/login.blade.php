@@ -12,10 +12,12 @@
 <body >
     <div class="container py-5 ">
 
-        <div class="row align-items-center justify-content-center">
 
+        <div class="row align-items-center justify-content-center">
         <!-- Left Side (Heading) -->
         <div class="col-lg-6 col-md-8 col-12 mb-4 mb-lg-0 sidtxt">
+            <img src= "{{ asset('assets/images/logoooooo-removebg-preview.png') }}" alt="logo" style="width: 150px; margin-top: -100px;">
+
             <h1 class="fw-bold">Ready to Contribute again?</h1>
             <h2 class="fs-4 text-muted"> Sign in to Continue</h2>
         </div>
