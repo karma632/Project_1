@@ -61,7 +61,7 @@ class AddmembersController extends Controller
     // Count how many users are currently in the group
     $memberCount = GroupMember::where('group_id', $groupId)->count();
 
-    if ($memberCount >=4 ) {
+    if ($memberCount >=5 ) {
         return redirect()->back()->with('error', 'You can only have 5 members in a group.');
     }
 

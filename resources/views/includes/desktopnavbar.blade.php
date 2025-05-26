@@ -32,7 +32,7 @@
                     </a>
                 </li>
                 <li class="py-3 icon-s">
-                    <a href="#" class="icon-a d-flex justify-content-between">
+                    <a href="{{route('show.transfer')}}" class="icon-a d-flex justify-content-between">
                         <div><i class="fas fa-money-bill-transfer px-4"></i>Transfer</div>
                     </a>
                 </li>

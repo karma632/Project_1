@@ -57,7 +57,7 @@ class GroupJoinRequestController extends Controller
         $memberCount = GroupMember::where('group_id', $groupJoinRequest->group_id)->count();
 
         // Check if limit has been reached
-        if ($memberCount >= 4) {
+        if ($memberCount >= 5) {
             return redirect()->back()->with('error', 'Maximum amount of members met.');
         }
 

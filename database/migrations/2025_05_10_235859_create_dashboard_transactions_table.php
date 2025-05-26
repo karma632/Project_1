@@ -20,6 +20,8 @@ return new class extends Migration
             $table->decimal('amount', 10, 2);
             $table->string('gateway')->default('paystack');
             $table->string('description')->nullable();
+            $table->string('account_number', 12)->nullable();
+
             $table->timestamps();
         });
     }

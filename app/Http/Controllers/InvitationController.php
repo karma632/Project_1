@@ -50,7 +50,7 @@ class InvitationController extends Controller
         $memberCount = GroupMember::where('group_id', $invitation->group_id)->count();
 
         // Check if limit has been reached
-        if ($memberCount >= 4) {
+        if ($memberCount >= 5) {
             return redirect()->route('invitations.index')->with('error', 'This group is already full. You cannot join.');
         }
 

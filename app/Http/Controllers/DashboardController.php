@@ -28,12 +28,12 @@ class DashboardController extends Controller
         $transactions = Transactions::whereIn('group_id', $groups->pluck('id'))
             ->where('user_id', auth()->id())
             ->orderBy('created_at', 'desc')
-            ->paginate(2);
+            ->paginate(1);
 
         // Retrieve dashboard transactions (assuming this is related to the user)
         $dashboardTransactions = DashboardTransactions::where('user_id', auth()->id())
             ->orderBy('created_at', 'desc')
-            ->paginate(1);
+            ->paginate(2);
 
         return view('osusu-pages.dashboard', [
             'dashboardWallet' => $dashboardWallet,

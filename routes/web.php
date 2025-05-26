@@ -95,6 +95,9 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'showprofile'])->name('show.profile');
     Route::post('/profile-update', [ProfileController::class, 'updateProfile'])->name('update.profile');
 
+    Route::get('/transfer', [TransferController::class, 'showtransfer'])->name('show.transfer') ;
+    Route::post('/intialise-transfer', [TransferController::class, 'intialisetransfer'])->name('transfer');
+
 });
 
 

@@ -90,7 +90,7 @@
                             </div>
                         @endif
 
-                        {{-- Display the last 2 group contribution transactions --}}
+                        {{-- Display the last 1 group contribution transactions --}}
                         @foreach ($transactions as $transaction)
                             <div class="bg-white border rounded p-3 shadow-sm hover-shadow transition-shadow mb-3">
                                 <div class="d-flex flex-column flex-md-row justify-content-between align-items-start">
@@ -115,7 +115,7 @@
                             </div>
                         @endforeach
 
-                        {{-- Display the last 1 for dashboard wallet transactions --}}
+                        {{-- Display the last 2 for dashboard wallet transactions --}}
                         @foreach ($dashboardTransactions as $dashboardTransaction)
                             <div class="bg-white border rounded p-3 shadow-sm hover-shadow transition-shadow mb-2">
                                 <div class="d-flex flex-column flex-md-row justify-content-between align-items-start">
@@ -196,45 +196,6 @@
 
 
                                 {{-- join group request modal --}}
-                                {{-- <div class="modal fade " id="requestjoinModal-{{ $group->id }}" tabindex="-1" aria-labelledby="requestjoinModalLabel-{{ $group->id }}" aria-hidden="true" >
-                                    <div class="modal-dialog modal-dialog-centered">
-                                    <div class="modal-content">
-                                        <form action="{{ route('group.join.request')}}" method="POST">
-                                            @csrf
-                                            <div class="modal-header">
-                                            <h5 class="modal-title">Terms and Conditions</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                            </div>
-                                            <div class="modal-body">
-
-                                                <p class="fw-bold mb-0">Group Info: {{ $group->description }}</p>
-                                                <p class="fw-bold  mb-0">Contribution amount: {{ $group->contribution_amount}}</p>
-                                                <p class="fw-bold mb-0">Contribution frequency: {{ $group->contribution_frequency }}</p>
-                                                <p class="fw-bold">Target Amount: {{ $group->total_amount }}</p>
-
-
-                                                <p>By clicking "Join Group",
-                                                    you agree to the terms and conditions of this group,
-                                                    including contribution rules, rotation order,
-                                                    and group duration as set by the group admin.
-                                                </p>
-
-                                                <div class="form-check">
-                                                    <input class="form-check-input" type="checkbox" value="" id="checkDefault" required>
-                                                    <label class="form-check-label" for="checkDefault">
-                                                    Do you accept the terms and conditions?
-                                                    </label>
-                                                </div>
-                                            </div>
-                                            <div class="modal-footer">
-                                                <input type="hidden" name="group_id" value="{{ $group->id }}">
-                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                                                <button type="submit" class="btn btn-success">Join group</button>
-                                            </div>
-                                        </form>
-                                    </div>
-                                    </div>
-                                </div> --}}
                                 <div class="modal fade" id="requestjoinModal-{{ $group->id }}" tabindex="-1" aria-labelledby="requestjoinModalLabel-{{ $group->id }}" aria-hidden="true">
                                     <div class="modal-dialog modal-dialog-centered">
                                         <div class="modal-content shadow border-0">
